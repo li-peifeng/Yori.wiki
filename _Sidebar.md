@@ -1,0 +1,38 @@
+### 开始使用
+
+- [Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home)
+- [功能特点](https://github.com/li-peifeng/NGi/wiki/功能特点)
+- [快速开始](https://github.com/li-peifeng/NGi/wiki/快速开始)
+- [Docker部署](https://github.com/li-peifeng/NGi/wiki/Docker部署)
+- [目录挂载与权限](https://github.com/li-peifeng/NGi/wiki/目录挂载与权限)
+- [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/首次配置与界面)
+
+### 刮削与自动整理
+
+- [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/手动任务与文件管理)
+- [目录监控](https://github.com/li-peifeng/NGi/wiki/目录监控)
+- [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/刮削记录与重试)
+- [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/整理模式与覆盖策略)
+- [场景配置示例](https://github.com/li-peifeng/NGi/wiki/场景配置示例)
+
+### 配置与媒体输出
+
+- [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)
+- [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/元数据翻译与映射)
+- [自定义演员映射与 AVDB](https://github.com/li-peifeng/NGi/wiki/自定义演员映射与AVDB)
+- [命名规则](https://github.com/li-peifeng/NGi/wiki/命名规则)
+- [图片下载裁剪与水印](https://github.com/li-peifeng/NGi/wiki/图片下载裁剪与水印)
+- [字幕匹配与命名](https://github.com/li-peifeng/NGi/wiki/字幕匹配与命名)
+- [NFO与媒体库](https://github.com/li-peifeng/NGi/wiki/NFO与媒体库)
+- [网络代理与反爬](https://github.com/li-peifeng/NGi/wiki/网络代理与反爬)
+- [通知与 Webhook](https://github.com/li-peifeng/NGi/wiki/通知与Webhook)
+
+### 维护与排错
+
+- [数据库与 PostgreSQL](https://github.com/li-peifeng/NGi/wiki/数据库与PostgreSQL)
+- [更新升级与回退](https://github.com/li-peifeng/NGi/wiki/更新升级与回退)
+- [备份恢复与迁移](https://github.com/li-peifeng/NGi/wiki/备份恢复与迁移)
+- [日志与故障排查](https://github.com/li-peifeng/NGi/wiki/日志与故障排查)
+- [常见问题](https://github.com/li-peifeng/NGi/wiki/常见问题)
+- [配置参数参考](https://github.com/li-peifeng/NGi/wiki/配置参数参考)
+- [版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)
