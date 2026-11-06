@@ -10,6 +10,7 @@
 ### 刮削与自动整理
 
 - [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/手动任务与文件管理)
+- [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)
 - [目录监控](https://github.com/li-peifeng/NGi/wiki/目录监控)
 - [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/刮削记录与重试)
 - [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/整理模式与覆盖策略)

@@ -4,6 +4,8 @@
 
 本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-04**。本次核对时公开最新应用 Release 为 **26.2.6**；当天开发中的功能另作标注，详细边界见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
 
+2026-11-06 补充：[Emby / Magic Tools 联动刮削指南](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)，包含安装、地址与路径映射、密钥管理、任务查看及排错；功能适用构建见该页说明。
+
 ## 第一次使用
 
 1. 阅读[功能特点](https://github.com/li-peifeng/NGi/wiki/%E5%8A%9F%E8%83%BD%E7%89%B9%E7%82%B9)，了解能完成哪些工作。
@@ -23,6 +25,7 @@
 | [目录挂载与权限](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E6%8C%82%E8%BD%BD%E4%B8%8E%E6%9D%83%E9%99%90) | 宿主与容器路径、持久目录、NAS、权限排查 |
 | [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%95%8C%E9%9D%A2) | 登录、菜单、12 个设置标签与配置作用域 |
 | [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/%E6%89%8B%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86) | 文件浏览、扫描、创建批次、独立配置 |
+| [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削) | 从 Emby 影片菜单创建 NGi 任务、Docker/原生路径映射与独立密钥管理 |
 | [目录监控](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E7%9B%91%E6%8E%A7) | 性能/兼容模式、检查周期、目录独立配置 |
 | [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/%E5%88%AE%E5%89%8A%E8%AE%B0%E5%BD%95%E4%B8%8E%E9%87%8D%E8%AF%95) | 状态、详情、来源修正、重刮与重新整理 |
 | [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/%E6%95%B4%E7%90%86%E6%A8%A1%E5%BC%8F%E4%B8%8E%E8%A6%86%E7%9B%96%E7%AD%96%E7%95%A5) | 五种模式、独立元数据目录、覆盖、失败移动、清理 |
