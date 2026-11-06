@@ -37,3 +37,8 @@
 - [常见问题](https://github.com/li-peifeng/NGi/wiki/常见问题)
 - [配置参数参考](https://github.com/li-peifeng/NGi/wiki/配置参数参考)
 - [版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)
+
+### 近期专题
+
+- [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)（新增模式待发布）
+- [日亚商品码 OCR 与高清搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)
