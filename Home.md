@@ -2,11 +2,14 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。近期变更核对日期：**2026-11-06**。公开最新应用 Release 为 **26.3.3**；尚未发布的新增“重新整理”模式与网络设置调整另作标注，详细边界见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-09**。本地源码已准备 26.4.3 更新摘要，但摘要不代表 Release/OTA 已公开；安装版本和基础镜像边界见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
 
 2026-11-06 补充：[Emby / Magic Tools 联动刮削指南](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)，包含安装、地址与路径映射、密钥管理、任务查看及排错；功能适用构建见该页说明。
 
+2026-11-09 补充：[洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)，说明保留条件、优先级排序、Emby 查询、回收与恢复。功能入口按实际安装版本提供。
+
 ## 近期更新与常用指南
+- **洗版指南**：[旧资源查找、保留条件与优先级、Emby 查询及回收恢复](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)；具体功能入口以安装版本为准。
 
 - **26.3.1**：[Emby 联动提交影片刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)、[分集合并与整组操作](https://github.com/li-peifeng/NGi/wiki/刮削记录与重试)。
 - **26.3.0**：[监控目录冲突和独立输出目录](https://github.com/li-peifeng/NGi/wiki/目录监控)、[中文片名与 Madouqu 搜索](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)。
