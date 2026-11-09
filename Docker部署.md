@@ -61,7 +61,7 @@ docker compose logs --tail=200 ngi
 
 保持相同 Compose 文件、项目名、挂载和数据目录。若历史部署使用 `docker compose -p my-ngi`，更新时继续使用相同 `-p`。
 
-固定版本时将 `image` 改为已发布标签，例如 `leolitaly/mdc-ngi:26.2.5`。该版本只是本次文档核对时的公开基础镜像示例，未来请查看 Docker Hub 与相应 Release 说明。
+固定版本时将 `image` 改为已发布标签。可用标签和 OTA 所要求的最低基础镜像以 Docker Hub、对应 Release 说明及应用更新页面提示为准。
 
 ## 网页更新与镜像更新
 
@@ -71,4 +71,4 @@ docker compose logs --tail=200 ngi
 
 ---
 
-文档核对：2026-11-04。功能可用性与开发新增项见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-09。功能可用性与开发新增项见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

@@ -14,6 +14,7 @@
 - [目录监控](https://github.com/li-peifeng/NGi/wiki/目录监控)
 - [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/刮削记录与重试)
 - [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/整理模式与覆盖策略)
+- [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)
 - [场景配置示例](https://github.com/li-peifeng/NGi/wiki/场景配置示例)
 
 ### 配置与媒体输出
