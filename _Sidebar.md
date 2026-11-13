@@ -41,5 +41,7 @@
 
 ### 近期专题
 
-- [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)（新增模式待发布）
+- [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)（26.7.0 准备中）
+
+- [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)
 - [日亚商品码 OCR 与高清搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)
