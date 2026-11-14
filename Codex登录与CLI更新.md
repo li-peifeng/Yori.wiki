@@ -2,7 +2,7 @@
 
 [Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home) · [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/元数据翻译与映射) · [版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)
 
-> 适用范围：本页对应 **26.7.0 准备中的功能**。2026-11-13 核对的公开最新应用 Release 为 26.6.9，尚未包含这些 Codex 功能。使用前请核对实际安装版本和设置入口；源码说明与准备好的更新摘要不等于已经发布的镜像或 OTA。
+> 适用范围：公开 [26.7.3](https://github.com/li-peifeng/NGi/releases/tag/v26.7.3) 应用版。低于 26.7.0 的基础镜像需先更新；登录凭证与托管 CLI 随 `/data` 持久保存。
 
 ## 用途与配置入口
 
@@ -76,4 +76,4 @@ CLI 独立更新不会覆盖镜像内程序或用户自己安装的 CLI，也不
 
 ---
 
-文档核对：2026-11-13。功能交付范围见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+文档核对：2026-11-14。功能交付范围见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。

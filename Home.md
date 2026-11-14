@@ -2,17 +2,17 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-13**。当前已核对公开应用版为 **26.6.9**，Docker `latest` 对应 **26.5.7** 基础镜像；**26.7.0 为准备中的版本**，新增功能在对应页面单独标注。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-14**。当前公开应用版为 **26.7.3**，配套 Docker 基础镜像为 **26.7.0**；低于 26.7.0 的镜像需先升级。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
 
 ## 近期更新与常用指南
 
 - [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)：页面导入、启用、更新、回退和移除，以及 JSON 搜索与字段解析规则。
 - [重新整理与重新翻译](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)：按已有记录整理、重下图片、重新搜索字幕；单任务“重新翻译”仅更新原位置 NFO 和记录译文。
-- [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)：版本优先级、跨媒体库查找、Emby 查询、STRM 原视频联动、回收与重试；26.7.0 新增规则另列适用范围。
+- [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)：版本优先级、跨媒体库查找、Emby 查询、STRM 原视频联动、回收与重试；近期清理与恢复规则见专题。
 - [STRM 原片大小](https://github.com/li-peifeng/NGi/wiki/NFO与媒体库)：从挂载文件属性写入各分集 NFO，可导入已保存的 STRM 关联映射。
 - [JavDB 登录与网页模式](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)：App 登录同步、网页 Cookie、模式切换与独立来源配置。
 - [监控目录独立设置](https://github.com/li-peifeng/NGi/wiki/目录监控)：每个标签独立选择“使用全局配置”，整理与洗版可分别继承。
-- [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)（**26.7.0 准备中**）：网页登录 ChatGPT、账号模型列表、CLI 独立安装更新与回退。
+- [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)（**26.7.3**）：网页登录 ChatGPT、账号模型列表、CLI 独立安装更新与回退。
 - [Emby / Magic Tools 联动](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)与[日亚商品码 OCR](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)：安装与配置专题。
 
 ## 第一次使用
@@ -39,10 +39,10 @@
 | [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/%E5%88%AE%E5%89%8A%E8%AE%B0%E5%BD%95%E4%B8%8E%E9%87%8D%E8%AF%95) | 状态、详情、来源修正、重刮与重新整理 |
 | [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/%E6%95%B4%E7%90%86%E6%A8%A1%E5%BC%8F%E4%B8%8E%E8%A6%86%E7%9B%96%E7%AD%96%E7%95%A5) | 整理方式、重新整理、独立元数据目录、覆盖与失败处理 |
 | [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理) | 旧版保留、版本排序、跨媒体库、STRM 原视频联动与回收 |
-| [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/%E6%95%B0%E6%8D%AE%E6%BA%90%E4%B8%8E%E4%BC%98%E5%85%88%E7%BA%A7) | 21 个来源、分类优先级、字段优先级与来源参数 |
+| [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/%E6%95%B0%E6%8D%AE%E6%BA%90%E4%B8%8E%E4%BC%98%E5%85%88%E7%BA%A7) | 内置与插件来源、分类优先级、字段优先级与来源参数 |
 | [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/%E5%85%83%E6%95%B0%E6%8D%AE%E7%BF%BB%E8%AF%91%E4%B8%8E%E6%98%A0%E5%B0%84) | 字段校验、翻译、语言、演员表与标签表 |
 | [自定义演员映射与 AVDB](https://github.com/li-peifeng/NGi/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%BC%94%E5%91%98%E6%98%A0%E5%B0%84%E4%B8%8EAVDB) | 自定义名字、别名、JSON 导出、AVDB 导入 |
-| [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新) | ChatGPT 授权、模型、CLI 安装更新与回退（26.7.0 准备中） |
+| [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新) | ChatGPT 授权、模型、CLI 安装更新与回退（26.7.3） |
 | [命名规则](https://github.com/li-peifeng/NGi/wiki/%E5%91%BD%E5%90%8D%E8%A7%84%E5%88%99) | 完整变量表、Jinja2、分类、分集、分辨率与预览 |
 | [日亚商品码 OCR 与高清搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索) | 开启方法、查询顺序、数字校验、超时与回退 |
 | [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南) | 记录操作与扫描模式、图片重下、字幕搜索、重新翻译及可选洗版 |
@@ -58,7 +58,7 @@
 | [常见问题](https://github.com/li-peifeng/NGi/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98) | 按现象快速找到处理办法 |
 | [场景配置示例](https://github.com/li-peifeng/NGi/wiki/%E5%9C%BA%E6%99%AF%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B) | 做种、网盘、旧媒体库、分类整理、分离元数据 |
 | [配置参数参考](https://github.com/li-peifeng/NGi/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E5%8F%82%E8%80%83) | 内置初始配置字段索引与默认值 |
-| [版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4) | 公开版本与开发功能边界、历史说明纠正 |
+| [版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4) | 公开版本与镜像要求、历史说明纠正 |
 
 ## 官方入口
 
@@ -72,4 +72,4 @@ NGi 是在原有 Movie Data Capture 工具基础上重构的项目。公开仓�
 
 ---
 
-文档核对：2026-11-13。功能可用性与开发新增项见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-14。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

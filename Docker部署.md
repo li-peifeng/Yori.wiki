@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-11-13 核对：`latest` 对应 `26.5.7`，公开应用 OTA 为 `26.6.9`；`26.7.0` 尚在准备。以后部署以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)为准。
+2026-11-14 核对：公开应用 OTA 为 **26.7.3**，配套基础镜像为 **26.7.0**（AMD64／ARM64）。低于 26.7.0 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -69,10 +69,10 @@ docker compose logs --tail=200 ngi
 
 兼容的应用代码更新可以在“更新”页面安装。启动器、系统依赖、公钥或数据库结构等基础运行环境变化时，需先更新镜像；不能用反复点击 OTA 代替基础镜像升级。详见[更新升级与回退](https://github.com/li-peifeng/NGi/wiki/%E6%9B%B4%E6%96%B0%E5%8D%87%E7%BA%A7%E4%B8%8E%E5%9B%9E%E9%80%80)。
 
-26.7.0 准备中的 Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无需新增授权回调端口。已有镜像不能仅凭 Wiki 说明认定已内置 CLI；安装条件见[Codex 指南](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)。
+Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无需新增授权回调端口。已有镜像不能仅凭 Wiki 说明认定已内置 CLI；安装条件见[Codex 指南](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)。
 
 首次进入需创建账号。当前认证使用持久化账号文件，旧教程中的 `MDC_USERNAME`、`MDC_PASSWORD`、`MDC_SESSION_SECRET` 不再是当前账号配置方法。
 
 ---
 
-文档核对：2026-11-13。功能可用性与开发新增项见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-14。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
