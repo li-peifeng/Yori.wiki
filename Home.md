@@ -6,6 +6,7 @@
 
 ## 近期更新与常用指南
 
+- [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)：页面导入、启用、更新、回退和移除，以及 JSON 搜索与字段解析规则。
 - [重新整理与重新翻译](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)：按已有记录整理、重下图片、重新搜索字幕；单任务“重新翻译”仅更新原位置 NFO 和记录译文。
 - [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)：版本优先级、跨媒体库查找、Emby 查询、STRM 原视频联动、回收与重试；26.7.0 新增规则另列适用范围。
 - [STRM 原片大小](https://github.com/li-peifeng/NGi/wiki/NFO与媒体库)：从挂载文件属性写入各分集 NFO，可导入已保存的 STRM 关联映射。

@@ -20,6 +20,7 @@
 ### 配置与媒体输出
 
 - [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)
+- [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)
 - [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/元数据翻译与映射)
 - [自定义演员映射与 AVDB](https://github.com/li-peifeng/NGi/wiki/自定义演员映射与AVDB)
 - [命名规则](https://github.com/li-peifeng/NGi/wiki/命名规则)
