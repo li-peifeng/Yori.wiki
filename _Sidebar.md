@@ -21,6 +21,8 @@
 
 - [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)
 - [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)
+- [JavaScript 源插件示例](JavaScript源插件示例)
+- [CloudDrive2 文件操作](CloudDrive2文件操作)
 - [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/元数据翻译与映射)
 - [自定义演员映射与 AVDB](https://github.com/li-peifeng/NGi/wiki/自定义演员映射与AVDB)
 - [命名规则](https://github.com/li-peifeng/NGi/wiki/命名规则)

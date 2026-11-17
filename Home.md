@@ -2,11 +2,12 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-14**。当前公开应用版为 **26.7.3**，配套 Docker 基础镜像为 **26.7.0**；低于 26.7.0 的镜像需先升级。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-17**。当前公开应用版为 **26.7.6**，配套 Docker 基础镜像为 **26.7.0**；低于 26.7.0 的镜像需先升级。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
 
 ## 近期更新与常用指南
 
-- [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)：页面导入、启用、更新、回退和移除，以及 JSON 搜索与字段解析规则。
+- [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)：页面导入、启用、更新、回退和移除，以及 JSON 规则；[JavaScript 完整示例](JavaScript源插件示例)提供 HTML、JSON 接口及内嵌数据三种写法（JS 需 26.7.5+）。
+- [CloudDrive2 文件操作](CloudDrive2文件操作)：连接、挂载路径映射与图片／NFO／视频写入；[洗版](洗版旧资源管理)默认比较原片大小，分辨率和帧率可按需开启。
 - [重新整理与重新翻译](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)：按已有记录整理、重下图片、重新搜索字幕；单任务“重新翻译”仅更新原位置 NFO 和记录译文。
 - [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)：版本优先级、跨媒体库查找、Emby 查询、STRM 原视频联动、回收与重试；近期清理与恢复规则见专题。
 - [STRM 原片大小](https://github.com/li-peifeng/NGi/wiki/NFO与媒体库)：从挂载文件属性写入各分集 NFO，可导入已保存的 STRM 关联映射。
@@ -72,4 +73,4 @@ NGi 是在原有 Movie Data Capture 工具基础上重构的项目。公开仓�
 
 ---
 
-文档核对：2026-11-14。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
