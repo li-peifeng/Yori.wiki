@@ -24,6 +24,7 @@ services:
       TZ: Europe/Rome
     volumes:
       - ./data:/data
+      - /etc/machine-id:/run/ngi-host-id:ro # PRO 版本必须挂载这一行
       - /volume1/downloads:/downloads
       - /volume1/movies:/movies
     stop_grace_period: 40s
