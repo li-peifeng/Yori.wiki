@@ -43,11 +43,17 @@ services:
 
 ### 无法读取硬件 UUID 时
 
-设备标识自动生成需要包含此功能的应用版本。当前已发布的版本可以继续使用已有的标识文件。
+设备标识自动生成需要包含此功能的应用版本。支持 `/ngi-id` 的版本也可使用下文的手动方式。
 
 1. 把 [compose.license-id.yaml](https://github.com/li-peifeng/NGi/blob/main/compose.license-id.yaml) 放在原 Compose 文件旁。保留原 `/data`，按实际的 Compose 文件名部署，例如 `docker compose -f compose.yaml -f compose.license-id.yaml up -d ngi`。
 2. 初始化服务会在独立的 `ngi-license-id` 命名卷自动生成标识，并启动 NGi。打开「设置 → 许可证」，看到「已检测到挂载的设备标识」后即可激活 PRO。
 3. 重建时沿用同一个 Compose 项目名并保留标识卷。通过 NAS 界面导入单一 YAML 时，可先在 NAS 项目目录运行 `docker compose -f compose.yaml -f compose.license-id.yaml config > compose.with-license-id.yaml`，再用合并后的配置部署同一项目。
+
+### 可选的手动配置
+
+在 NAS 的 Compose 项目目录下准备普通文件 `id`，与 `data` 目录并列，确保容器运行用户可读。**首次激活且尚未准备标识文件时**，可在该目录执行 `openssl rand -hex 16 > ./id` 生成一次。已有文件绑定请沿用原标识。
+
+在 `ngi` 服务的 `volumes` 下添加 `- ./id:/ngi-id:ro`，保留原 `/data` 挂载，再重新部署容器。许可证页显示「已检测到挂载的设备标识」后即可激活 PRO。后续重建时复用同一个 `id` 文件。
 
 ### 已激活的实例
 
