@@ -24,8 +24,7 @@ services:
       TZ: Europe/Rome
     volumes:
       - ./data:/data
-      # PRO 的 UUID 读取失败时，先准备 ./id 文件，再取消下一行的注释。
-      # - ./id:/ngi-id:ro
+      # PRO 的 UUID 读取失败时，可使用下文的设备标识自动生成配置。
       - /volume1/downloads:/downloads
       - /volume1/movies:/movies
     stop_grace_period: 40s
@@ -44,11 +43,11 @@ services:
 
 ### 无法读取硬件 UUID 时
 
-1. 在 NAS 的 Compose 项目目录下准备普通文件 `id`，与 `data` 目录并列，确保容器运行用户可读。**首次激活且尚未准备标识文件时**，可在该目录执行 `openssl rand -hex 16 > ./id` 生成一次。已有文件绑定请沿用原标识。
-2. 在 `ngi` 服务的 `volumes` 下加入 `- ./id:/ngi-id:ro`，保留原 `/data` 挂载。保存后在 NAS 中重新部署项目，或执行 `docker compose up -d ngi` 重新创建服务。
-3. 打开「设置 → 许可证」。看到「已检测到挂载的设备标识」即可使用这个标识激活 PRO。以后重建容器时继续使用同一份 `id`。
+设备标识自动生成需要包含此功能的应用版本。当前已发布的版本可以继续使用已有的标识文件。
 
-如果 NAS 报「不存在的 NAS 路径」，先确认项目目录下的 `id` 已存在且是普通文件。若此前创建了同名空目录，可将它改名，再准备文件。
+1. 把 [compose.license-id.yaml](https://github.com/li-peifeng/NGi/blob/main/compose.license-id.yaml) 放在原 Compose 文件旁。保留原 `/data`，按实际的 Compose 文件名部署，例如 `docker compose -f compose.yaml -f compose.license-id.yaml up -d ngi`。
+2. 初始化服务会在独立的 `ngi-license-id` 命名卷自动生成标识，并启动 NGi。打开「设置 → 许可证」，看到「已检测到挂载的设备标识」后即可激活 PRO。
+3. 重建时沿用同一个 Compose 项目名并保留标识卷。通过 NAS 界面导入单一 YAML 时，可先在 NAS 项目目录运行 `docker compose -f compose.yaml -f compose.license-id.yaml config > compose.with-license-id.yaml`，再用合并后的配置部署同一项目。
 
 ### 已激活的实例
 
