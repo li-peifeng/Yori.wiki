@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-11-23 核对：公开应用 OTA 为 **26.11.23**，配套基础镜像为 **26.11.23**（AMD64／ARM64）。低于 26.11.23 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
+2026-11-23 核对：公开应用 OTA 为 **26.11.23.1**，配套基础镜像为 **26.11.23**（AMD64／ARM64）。如果容器使用低于 `26.11.23` 的基础镜像，必须先拉取新版镜像，保留原 `/data` 挂载并重建容器，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
