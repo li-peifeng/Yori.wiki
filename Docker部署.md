@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-11-23 核对：公开应用 OTA 为 **26.11.23.1**，配套基础镜像为 **26.11.23**（AMD64／ARM64）。如果容器使用低于 `26.11.23` 的基础镜像，必须先拉取新版镜像，保留原 `/data` 挂载并重建容器，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
+使用低于 `26.11.23` 的基础镜像时，请先拉取新版镜像，保留原 `/data` 挂载并重建容器，再安装应用更新。当前可用版本见 [Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和 [公开 Releases](https://github.com/li-peifeng/NGi/releases)。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -24,8 +24,8 @@ services:
       TZ: Europe/Rome
     volumes:
       - ./data:/data
-      # PRO 版挂载，启用前请先准备标识文件（见下文）
-      - /id:/ngi-id:ro
+      # PRO 的 UUID 读取失败时，先准备 ./id 文件，再取消下一行的注释。
+      # - ./id:/ngi-id:ro
       - /volume1/downloads:/downloads
       - /volume1/movies:/movies
     stop_grace_period: 40s
@@ -40,9 +40,21 @@ services:
 
 ## PRO 版设备标识
 
-标准版可省略设备标识挂载。PRO 版使用示例中的 `/id:/ngi-id:ro` 时，先确认当前运行的 NGi 支持 `/ngi-id`，再在宿主机准备 `/id` 文件，并确保容器用户可读。首次激活可以用 `openssl rand -hex 16` 生成一次 32 位十六进制标识。以后重建容器时复用同一文件。
+从应用版本 `26.11.23.3` 起，Docker 新激活 PRO 时会优先读取 NAS 的硬件 UUID（`/sys/class/dmi/id/product_uuid`）。能读到 UUID 时可以直接激活，标准版也可直接使用原 Compose。能否读取取决于 NAS 和容器运行用户。可以用 `user: "UID:GID"` 指定运行用户，调整时需要保证该用户仍能读写原 `/data`。
 
-已激活的实例从 `/etc/machine-id:/run/ngi-host-id:ro` 迁移时，需要将原标识原样复制到 `/id`，并保留原 `/data` 挂载。旧版应用继续使用原挂载。新版也能读取原挂载，可以等当前运行的版本支持 `/ngi-id` 后再切换。
+### 无法读取硬件 UUID 时
+
+1. 在 NAS 的 Compose 项目目录下准备普通文件 `id`，与 `data` 目录并列，确保容器运行用户可读。**首次激活且尚未准备标识文件时**，可在该目录执行 `openssl rand -hex 16 > ./id` 生成一次。已有文件绑定请沿用原标识。
+2. 在 `ngi` 服务的 `volumes` 下加入 `- ./id:/ngi-id:ro`，保留原 `/data` 挂载。保存后在 NAS 中重新部署项目，或执行 `docker compose up -d ngi` 重新创建服务。
+3. 打开「设置 → 许可证」。看到「已检测到挂载的设备标识」即可使用这个标识激活 PRO。以后重建容器时继续使用同一份 `id`。
+
+如果 NAS 报「不存在的 NAS 路径」，先确认项目目录下的 `id` 已存在且是普通文件。若此前创建了同名空目录，可将它改名，再准备文件。
+
+### 已激活的实例
+
+用文件标识激活的实例升级时，应保留原 `/data` 和原标识挂载。`/etc/machine-id:/run/ngi-host-id:ro` 仍然兼容。需要改挂为 `./id:/ngi-id:ro` 时，把旧标识文件内容原样复制到项目目录的 `id`。低于 `26.11.23.3` 的应用继续使用原容器路径 `/run/ngi-host-id`。
+
+已用 UUID 激活的实例，应保证原 UUID 在容器重建或调整运行用户后仍可读取。需要在文件标识与硬件 UUID 之间切换时，按许可证页的换绑流程换发，再用新激活码激活。
 
 ## 启动、查看与停止
 
