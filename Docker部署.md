@@ -24,7 +24,8 @@ services:
       TZ: Europe/Rome
     volumes:
       - ./data:/data
-      - /etc/machine-id:/run/ngi-host-id:ro # PRO 版本必须挂载这一行
+      # PRO 版挂载，启用前请先准备标识文件（见下文）
+      - /id:/ngi-id:ro
       - /volume1/downloads:/downloads
       - /volume1/movies:/movies
     stop_grace_period: 40s
@@ -36,6 +37,12 @@ services:
 此时界面输入 `/downloads` 和 `/movies`。`./data` 相对于 Compose 文件位置解析。`TZ` 可更换为自己的时区。必须挂载并保留 `/data`；影片可使用示例中的独立挂载，也可放在 `/data/media` 与 `/data/output`。
 
 默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
+
+## PRO 版设备标识
+
+标准版可省略设备标识挂载。PRO 版使用示例中的 `/id:/ngi-id:ro` 时，先确认当前运行的 NGi 支持 `/ngi-id`，再在宿主机准备 `/id` 文件，并确保容器用户可读。首次激活可以用 `openssl rand -hex 16` 生成一次 32 位十六进制标识。以后重建容器时复用同一文件。
+
+已激活的实例从 `/etc/machine-id:/run/ngi-host-id:ro` 迁移时，需要将原标识原样复制到 `/id`，并保留原 `/data` 挂载。旧版应用继续使用原挂载。新版也能读取原挂载，可以等当前运行的版本支持 `/ngi-id` 后再切换。
 
 ## 启动、查看与停止
 
