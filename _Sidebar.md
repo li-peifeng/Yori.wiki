@@ -19,6 +19,8 @@
 
 ### 配置与媒体输出
 
+- [PRO 演员管理与 Emby Webhook](PRO演员管理与Emby自动补齐)
+
 - [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)
 - [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)
 - [JavaScript 源插件示例](JavaScript源插件示例)

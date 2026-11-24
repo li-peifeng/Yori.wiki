@@ -2,9 +2,12 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-截至 **2026-11-24**，最新公开应用版和 Docker 镜像均为 **26.11.24**。安装该 OTA 前，低于 **26.11.23** 的基础镜像需先升级，重建容器时保留原 `/data`。详见[版本适用范围](版本适用范围)。
+截至 **2026-11-25**，最新公开应用版和 Docker 镜像均为 **26.11.25**。低于 **26.11.25** 的 Docker 部署请按本版发布说明先更新镜像，保留原 `/data`。详见[版本适用范围](版本适用范围)。
 
 ## 近期更新与常用指南
+
+> [!IMPORTANT]
+> **26.11.25 PRO 新增演员管理和新增媒体自动补齐。** 自动补齐还需在 Emby 端手动添加「新增媒体」Webhook。首次成功处理回调后，回到 NGi 确认显示「已启用」。见[设置步骤](PRO演员管理与Emby自动补齐#配置-emby-webhook)。
 
 - **26.11.24** 许可证页可按需展开完整设备识别号。Docker 新激活 PRO 优先读取硬件 UUID，读不到时可通过 Compose 自动生成持久标识，也可手动挂载。见[Docker 部署](Docker部署#pro-版设备标识)。
 - 近期版本修复了整文件夹移入时漏掉视频的问题，也支持字幕仓库自动补齐、Passkey 登录和翻译失败筛选。见[目录监控](目录监控)、[字幕匹配与命名](字幕匹配与命名)和[首次配置与界面](首次配置与界面)。
@@ -36,7 +39,7 @@
 | [快速开始](https://github.com/li-peifeng/NGi/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B) | 从 Compose 到第一条成功记录 |
 | [Docker 部署](https://github.com/li-peifeng/NGi/wiki/Docker%E9%83%A8%E7%BD%B2) | 完整 Compose、版本固定、启停和容器更新 |
 | [目录挂载与权限](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E6%8C%82%E8%BD%BD%E4%B8%8E%E6%9D%83%E9%99%90) | 宿主与容器路径、持久目录、NAS、权限排查 |
-| [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%95%8C%E9%9D%A2) | 登录、菜单、13 个设置标签与配置作用域 |
+| [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%95%8C%E9%9D%A2) | 登录、菜单、设置标签与配置作用域 |
 | [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/%E6%89%8B%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86) | 文件浏览、扫描、创建批次、独立配置 |
 | [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削) | 从 Emby 影片菜单创建 NGi 任务、Docker/原生路径映射与独立密钥管理 |
 | [目录监控](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E7%9B%91%E6%8E%A7) | 性能/兼容模式、检查周期、目录独立配置 |
