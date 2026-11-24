@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-使用低于 `26.11.23` 的基础镜像时，请先拉取新版镜像，保留原 `/data` 挂载并重建容器，再安装应用更新。当前可用版本见 [Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和 [公开 Releases](https://github.com/li-peifeng/NGi/releases)。
+2026-11-24 核对：公开应用 OTA 为 **26.11.24**，配套基础镜像为 **26.11.24**（AMD64／ARM64）。安装该 OTA 时，低于 `26.11.23` 的基础镜像需先升级。版本以 [Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和 [公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -41,9 +41,11 @@ services:
 
 从应用版本 `26.11.23.3` 起，Docker 新激活 PRO 时会优先读取 NAS 的硬件 UUID（`/sys/class/dmi/id/product_uuid`）。能读到 UUID 时可以直接激活，标准版也可直接使用原 Compose。能否读取取决于 NAS 和容器运行用户。可以用 `user: "UID:GID"` 指定运行用户，调整时需要保证该用户仍能读写原 `/data`。
 
+在 **设置 → 许可证** 查看设备识别号。26.11.24 默认仅显示头尾各 8 位，点击旁边的图标可查看完整号码。
+
 ### 无法读取硬件 UUID 时
 
-设备标识自动生成需要包含此功能的应用版本。支持 `/ngi-id` 的版本也可使用下文的手动方式。
+26.11.24 可用下列 Compose 配置自动生成设备标识。支持 `/ngi-id` 的版本也可使用下文的手动方式。
 
 1. 把 [compose.license-id.yaml](https://github.com/li-peifeng/NGi/blob/main/compose.license-id.yaml) 放在原 Compose 文件旁。保留原 `/data`，按实际的 Compose 文件名部署，例如 `docker compose -f compose.yaml -f compose.license-id.yaml up -d ngi`。
 2. 初始化服务会在独立的 `ngi-license-id` 命名卷自动生成标识，并启动 NGi。打开「设置 → 许可证」，看到「已检测到挂载的设备标识」后即可激活 PRO。

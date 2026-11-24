@@ -2,16 +2,17 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-本 Wiki 按实际操作组织，既可以从零开始部署，也可以按问题查找设置。内容核对日期：**2026-11-22**。当前公开应用版为 **26.11.22.3**，配套 Docker 基础镜像为 **26.11.21**；低于该基础镜像的部署需先升级。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+截至 **2026-11-24**，最新公开应用版和 Docker 镜像均为 **26.11.24**。安装该 OTA 前，低于 **26.11.23** 的基础镜像需先升级，重建容器时保留原 `/data`。详见[版本适用范围](版本适用范围)。
 
 ## 近期更新与常用指南
 
-- **26.11.22.3**：字幕仓库更新后自动补字幕；增加 Passkey 登录、IP 登录限制、翻译失败筛选及按文件名排序的图片画廊。详见[版本适用范围](版本适用范围)。
+- **26.11.24** 许可证页可按需展开完整设备识别号。Docker 新激活 PRO 优先读取硬件 UUID，读不到时可通过 Compose 自动生成持久标识，也可手动挂载。见[Docker 部署](Docker部署#pro-版设备标识)。
+- 近期版本修复了整文件夹移入时漏掉视频的问题，也支持字幕仓库自动补齐、Passkey 登录和翻译失败筛选。见[目录监控](目录监控)、[字幕匹配与命名](字幕匹配与命名)和[首次配置与界面](首次配置与界面)。
 
 - [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)：页面导入、启用、更新、回退和移除，以及 JSON 规则；[JavaScript 完整示例](JavaScript源插件示例)提供 HTML、JSON 接口及内嵌数据三种写法（JS 需 26.7.5+）。
 - [CloudDrive2 文件操作](CloudDrive2文件操作)：连接、挂载路径映射与图片／NFO／视频写入；[洗版](洗版旧资源管理)默认比较原片大小，分辨率和帧率可按需开启。
 - [重新整理与重新翻译](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)：按已有记录整理、重下图片、重新搜索字幕；单任务“重新翻译”仅更新原位置 NFO 和记录译文。
-- [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)：版本优先级、跨媒体库查找、Emby 查询、STRM 原视频联动、回收与重试；近期清理与恢复规则见专题。
+- [洗版旧资源管理](https://github.com/li-peifeng/NGi/wiki/洗版旧资源管理)涵盖版本优先级、跨媒体库查找、STRM 原片联动、回收与重试。首页洗版数按实际处理过的旧版视频统计。
 - [STRM 原片大小](https://github.com/li-peifeng/NGi/wiki/NFO与媒体库)：从挂载文件属性写入各分集 NFO，可导入已保存的 STRM 关联映射。
 - [JavDB 登录与网页模式](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)：App 登录同步、网页 Cookie、模式切换与独立来源配置。
 - [监控目录独立设置](https://github.com/li-peifeng/NGi/wiki/目录监控)：每个标签独立选择“使用全局配置”，整理与洗版可分别继承。
@@ -67,12 +68,9 @@
 
 - [项目与问题反馈](https://github.com/li-peifeng/NGi)
 - [应用更新与版本说明](https://github.com/li-peifeng/NGi/releases)
+- [完整更新日志](https://github.com/li-peifeng/NGi/blob/main/CHANGELOG.md)
 - [Docker Hub 镜像](https://hub.docker.com/r/leolitaly/mdc-ngi)
 - [Telegram 发布频道](https://t.me/mdc_ngi)
 - [支持维护者](https://ifdian.net/a/leoavdb)
 
 NGi 是在原有 Movie Data Capture 工具基础上重构的项目。公开仓库主要承担更新、说明与问题反馈；安装包位于 Releases，Docker 镜像位于 Docker Hub。
-
----
-
-文档核对：2026-11-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

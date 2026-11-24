@@ -1,1 +1,1 @@
-近期变更核对：2026-11-14；公开应用版 26.7.3，配套基础镜像 26.7.0。详见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围) · [完整更新日志](https://github.com/li-peifeng/NGi/blob/main/CHANGELOG.md)

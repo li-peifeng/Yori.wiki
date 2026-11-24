@@ -36,6 +36,7 @@
 
 - [数据库与 PostgreSQL](https://github.com/li-peifeng/NGi/wiki/数据库与PostgreSQL)
 - [更新升级与回退](https://github.com/li-peifeng/NGi/wiki/更新升级与回退)
+- [完整更新日志](https://github.com/li-peifeng/NGi/blob/main/CHANGELOG.md)
 - [备份恢复与迁移](https://github.com/li-peifeng/NGi/wiki/备份恢复与迁移)
 - [日志与故障排查](https://github.com/li-peifeng/NGi/wiki/日志与故障排查)
 - [常见问题](https://github.com/li-peifeng/NGi/wiki/常见问题)
