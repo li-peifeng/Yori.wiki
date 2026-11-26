@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-11-26 核对：最新公开应用 OTA 为 **26.11.26.2**，配套基础镜像为 **26.11.26**（AMD64／ARM64）。低于 26.11.26 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
+截至 2026-11-27，最新公开应用 OTA 为 **26.11.27**，配套基础镜像为 **26.11.26**（AMD64／ARM64）。低于 26.11.26 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -35,7 +35,7 @@ services:
 
 此时界面输入 `/downloads` 和 `/movies`。`./data` 相对于 Compose 文件位置解析。`TZ` 可更换为自己的时区。必须挂载并保留 `/data`；影片可使用示例中的独立挂载，也可放在 `/data/media` 与 `/data/output`。
 
-默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
+默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。NAS 若希望减少宿主目录 UID/GID 不匹配造成的权限问题，可使用[公开 README 的 `user: "0:0"` 示例](https://github.com/li-peifeng/NGi#docker-compose)。已有部署升级时沿用原运行用户。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
 
 ## PRO 版设备标识
 
@@ -102,4 +102,4 @@ Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无�
 
 ---
 
-文档核对：2026-11-14。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-27。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
