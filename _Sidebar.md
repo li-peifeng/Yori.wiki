@@ -19,6 +19,7 @@
 
 ### 配置与媒体输出
 
+- [PRO 媒体管理](PRO媒体管理)
 - [PRO 演员管理与 Emby Webhook](PRO演员管理与Emby自动补齐)
 
 - [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)

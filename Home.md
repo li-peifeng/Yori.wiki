@@ -2,9 +2,13 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-截至 **2026-11-25**，最新公开应用版和 Docker 镜像均为 **26.11.25**。低于 **26.11.25** 的 Docker 部署请按本版发布说明先更新镜像，保留原 `/data`。详见[版本适用范围](版本适用范围)。
+截至 **2026-11-26**，最新公开应用为 **26.11.26.2**，Docker `latest` 对应 **26.11.26**。镜像低于 **26.11.26** 时，请先更新镜像并保留原 `/data`，再安装 OTA。详见[版本适用范围](版本适用范围)。
 
 ## 近期更新与常用指南
+
+- **26.11.26.2** 文件管理恢复上次浏览的目录；可在元数据设置[手动检查演员映射表](自定义演员映射与AVDB#检查演员映射表更新)。
+- **26.11.26.1** [Emby 联动支持六种整理模式和分集提交](Emby与Magic-Tools联动刮削)，可[在刮削后自动通知 Emby 刷新](Emby与Magic-Tools联动刮削#刮削后自动通知-emby-刷新)，也可[从刮削记录原地更新 NFO](刮削记录与重试#常用操作的区别)。
+- **26.11.26 PRO** [媒体管理](PRO媒体管理)可扫描本地媒体目录、编辑 NFO 与图片、原地快速刮削及下载附属资源。
 
 > [!IMPORTANT]
 > **26.11.25 PRO 新增演员管理和新增媒体自动补齐。** 自动补齐还需在 Emby 端手动添加「新增媒体」Webhook。首次成功处理回调后，回到 NGi 确认显示「已启用」。见[设置步骤](PRO演员管理与Emby自动补齐#配置-emby-webhook)。
@@ -42,6 +46,7 @@
 | [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%95%8C%E9%9D%A2) | 登录、菜单、设置标签与配置作用域 |
 | [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/%E6%89%8B%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86) | 文件浏览、扫描、创建批次、独立配置 |
 | [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削) | 从 Emby 影片菜单创建 NGi 任务、Docker/原生路径映射与独立密钥管理 |
+| [PRO 媒体管理](PRO媒体管理) | 媒体索引、影片资料、图片编辑、原地刮削与文件管理 |
 | [目录监控](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E7%9B%91%E6%8E%A7) | 性能/兼容模式、检查周期、目录独立配置 |
 | [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/%E5%88%AE%E5%89%8A%E8%AE%B0%E5%BD%95%E4%B8%8E%E9%87%8D%E8%AF%95) | 状态、详情、来源修正、重刮与重新整理 |
 | [整理模式与覆盖策略](https://github.com/li-peifeng/NGi/wiki/%E6%95%B4%E7%90%86%E6%A8%A1%E5%BC%8F%E4%B8%8E%E8%A6%86%E7%9B%96%E7%AD%96%E7%95%A5) | 整理方式、重新整理、独立元数据目录、覆盖与失败处理 |
