@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-截至 2026-11-27，最新公开应用 OTA 为 **26.11.27.2**，配套基础镜像为 **26.11.26**（AMD64／ARM64）。低于 26.11.26 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
+2026-11-29 核对：公开应用 OTA 为 **26.11.29.1**，配套基础镜像为 **26.11.29**（AMD64／ARM64）。低于 26.11.29 的镜像需先升级，再安装应用更新。版本以[Docker Hub 标签](https://hub.docker.com/r/leolitaly/mdc-ngi/tags)和[公开 Releases](https://github.com/li-peifeng/NGi/releases)为准。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -24,7 +24,6 @@ services:
       TZ: Europe/Rome
     volumes:
       - ./data:/data
-      # PRO 的 UUID 读取失败时，可使用下文的设备标识自动生成配置。
       - /volume1/downloads:/downloads
       - /volume1/movies:/movies
     stop_grace_period: 40s
@@ -39,29 +38,9 @@ services:
 
 ## PRO 版设备标识
 
-从应用版本 `26.11.23.3` 起，Docker 新激活 PRO 时会优先读取 NAS 的硬件 UUID（`/sys/class/dmi/id/product_uuid`）。能读到 UUID 时可以直接激活，标准版也可直接使用原 Compose。能否读取取决于 NAS 和容器运行用户。可以用 `user: "UID:GID"` 指定运行用户，调整时需要保证该用户仍能读写原 `/data`。
+新安装可直接使用上面的 Compose。NGi 优先读取硬件 UUID。无法读取时，如果当前部署没有可用的旧标识，NGi 会使用持久数据目录中的安装身份，可直接在「设置 → 许可证」激活 PRO。请保留原 `/data`，以便重建容器后沿用同一安装身份。
 
-在 **设置 → 许可证** 查看设备识别号。26.11.24 默认仅显示头尾各 8 位，点击旁边的图标可查看完整号码。
-
-### 无法读取硬件 UUID 时
-
-26.11.24 可用下列 Compose 配置自动生成设备标识。支持 `/ngi-id` 的版本也可使用下文的手动方式。
-
-1. 把 [compose.license-id.yaml](https://github.com/li-peifeng/NGi/blob/main/compose.license-id.yaml) 放在原 Compose 文件旁。保留原 `/data`，按实际的 Compose 文件名部署，例如 `docker compose -f compose.yaml -f compose.license-id.yaml up -d ngi`。
-2. 初始化服务会在独立的 `ngi-license-id` 命名卷自动生成标识，并启动 NGi。打开「设置 → 许可证」，看到「已检测到挂载的设备标识」后即可激活 PRO。
-3. 重建时沿用同一个 Compose 项目名并保留标识卷。通过 NAS 界面导入单一 YAML 时，可先在 NAS 项目目录运行 `docker compose -f compose.yaml -f compose.license-id.yaml config > compose.with-license-id.yaml`，再用合并后的配置部署同一项目。
-
-### 可选的手动配置
-
-在 NAS 的 Compose 项目目录下准备普通文件 `id`，与 `data` 目录并列，确保容器运行用户可读。**首次激活且尚未准备标识文件时**，可在该目录执行 `openssl rand -hex 16 > ./id` 生成一次。已有文件绑定请沿用原标识。
-
-在 `ngi` 服务的 `volumes` 下添加 `- ./id:/ngi-id:ro`，保留原 `/data` 挂载，再重新部署容器。许可证页显示「已检测到挂载的设备标识」后即可激活 PRO。后续重建时复用同一个 `id` 文件。
-
-### 已激活的实例
-
-用文件标识激活的实例升级时，应保留原 `/data` 和原标识挂载。`/etc/machine-id:/run/ngi-host-id:ro` 仍然兼容。需要改挂为 `./id:/ngi-id:ro` 时，把旧标识文件内容原样复制到项目目录的 `id`。低于 `26.11.23.3` 的应用继续使用原容器路径 `/run/ngi-host-id`。
-
-已用 UUID 激活的实例，应保证原 UUID 在容器重建或调整运行用户后仍可读取。需要在文件标识与硬件 UUID 之间切换时，按许可证页的换绑流程换发，再用新激活码激活。
+已激活的旧实例继续保留原数据目录和当前授权所用的设备标识。需要迁往其他设备时，使用[许可证页的换绑流程](许可证与PRO激活#换绑机器)。
 
 ## 启动、查看与停止
 
@@ -102,4 +81,4 @@ Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无�
 
 ---
 
-文档核对：2026-11-27。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+文档核对：2026-11-29。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

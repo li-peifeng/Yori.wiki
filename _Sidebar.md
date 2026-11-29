@@ -19,6 +19,7 @@
 
 ### 配置与媒体输出
 
+- [许可证与 PRO 激活](许可证与PRO激活)
 - [PRO 媒体管理](PRO媒体管理)
 - [PRO 演员管理与 Emby Webhook](PRO演员管理与Emby自动补齐)
 
