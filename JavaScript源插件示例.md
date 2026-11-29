@@ -2,7 +2,7 @@
 
 [安装与规则](源插件使用与规则) · [数据源与优先级](数据源与优先级) · [版本适用范围](版本适用范围)
 
-适用：**NGi 26.7.5 及以上**，本文按公开版 **26.7.6** 核对。脚本由 NGi 内嵌 QuickJS 执行，无需安装 Node.js 或额外依赖。
+适用：**NGi 26.7.5 及以上**，演员性别标记适用于 **26.11.26.1 及以上**，评分示例适用于 **26.11.29.3 及以上**。脚本由 NGi 内嵌 QuickJS 执行，无需安装 Node.js 或额外依赖。
 
 ## 从示例到可用插件
 
@@ -234,6 +234,28 @@ return {
 ```
 
 若接口已经返回 5 分制，可直接写 `UserRating: 4.2`。评分来自独立接口时，可以在 `detail` 中通过 `ctx.http.json` 读取。缺失或无效的评分会跳过。[评分规则与 NFO 设置](源插件使用与规则#提供评分)
+
+### 返回演员姓名和性别
+
+若插件的演员名单始终只有女演员或只有男演员，在开头的 `NGi-provider` 元数据分别填写 `"actor_gender": "F"` 或 `"actor_gender": "M"`。继续在 `detail` 中返回 `Actors`。
+
+若名单包含不同性别，可从页面逐人读取并返回 `ActorDetails`。以下代码放在 `detail` 内，沿用该函数已有的 `page`、`number` 和 `title`。示例假设演员链接使用 `.cast a`，其中 `data-gender` 为 `F` 或 `M`。
+
+```js
+const cast = page.selectAll('.cast a').map(item => ({
+  name: item.text().trim(),
+  gender: (item.attr('data-gender') || '').trim().toUpperCase(),
+})).filter(actor => actor.name);
+
+return {
+  Number: number,
+  Title: title,
+  Actors: cast.map(actor => actor.name),
+  ActorDetails: cast.filter(actor => actor.gender === 'F' || actor.gender === 'M'),
+};
+```
+
+演员姓名沿用同一份名单，缺少可确认性别的演员仍留在 `Actors`，按性别未知处理。请按目标网站实际返回的值调整映射。测试获取成功后，核对 NFO 的「女演员」和「男演员和未知」开关。[JSON 规则和筛选说明](源插件使用与规则#标记演员性别)
 
 ### 网络与运行限制
 
