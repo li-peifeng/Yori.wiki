@@ -208,6 +208,7 @@ export default {
 | `node.text()` | 文本；空节点返回空字符串 |
 | `node.attr(name)` | 属性；没有该属性时返回 `null` |
 | `ctx.baseUrl` | 当前作用域保存的来源地址 |
+| `ctx.api_key` | 26.12.01.1 起，当前来源生效的 API Key，未配置时为 `""` |
 | `ctx.log(message)` | 写入后端运行日志，每次调用最多 20 条，每条 500 字符；避免输出 Cookie、Token 或账号信息 |
 
 上述 `document` 和 `node` 是表格中的变量名称；并不存在浏览器的全局 `document`。不支持 `querySelector`、`innerHTML`、DOM 事件或页面脚本执行。
@@ -215,7 +216,7 @@ export default {
 ### 返回值与番号核对
 
 - `search(ctx, number)` 返回 `{number, url}` 数组，最多 1000 项；没有候选时返回 `[]`。`number` 使用完整番号，宿主按番号规则核对并选择第一个匹配项，再验证详情番号；不能用部分数字匹配代替完整身份。
-- `detail(ctx, url)` 返回字段对象，**Number、Title 必填**；字段名称区分大小写。值可为字符串、数字或这些值的数组，空值跳过，不支持布尔值、嵌套对象或对象数组。
+- `detail(ctx, url)` 返回字段对象，**Number、Title 必填**。普通字段接受字符串、数字或这些值的数组。评分对象和演员详情数组使用下方示例的专用格式。
 - 常用字段有 `Actors`、`Director`、`Studio`、`Publisher`、`Series`、`Release`、`Year`、`Runtime`、`Outline`、`Tags`、`Cover`、`Poster`、`ExtraFanart`、`Trailer`。字段详情见 [JSON 规则指南](源插件使用与规则#字段提取规则)。
 - `Source`、`Website` 和本地路径字段由宿主填写，脚本不能写入；链接只允许 HTTP(S)。可选图片为空时省略字段，避免把空地址当作当前网站地址。
 - 明确填写详情链接时跳过搜索，采用成功解析的网页番号；只填写番号时，搜索与详情都需通过身份核对。
@@ -257,9 +258,20 @@ return {
 
 演员姓名沿用同一份名单，缺少可确认性别的演员仍留在 `Actors`，按性别未知处理。请按目标网站实际返回的值调整映射。测试获取成功后，核对 NFO 的「女演员」和「男演员和未知」开关。[JSON 规则和筛选说明](源插件使用与规则#标记演员性别)
 
+### 使用来源的 API Key
+
+在[来源设置](源插件使用与规则#配置插件-api-key)保存密钥后，`ctx.http.get` 和 `ctx.http.json` 会通过同源请求自动发送 `X-API-Key`。如果来源接口必须使用密钥，可以在现有 `search` 或 `detail` 中先检查配置。下面的路径是示例，请换成目标来源实际提供的路径。
+
+```js
+if (!ctx.api_key) {
+  throw new Error('请先在此来源的设置中填写 API Key');
+}
+const data = await ctx.http.json('/api/works');
+```
+
 ### 网络与运行限制
 
-HTTP 请求只开放 GET，沿用来源的 Cookie、User-Agent、代理、超时与验证服务配置。只允许请求已配置来源的**同源地址**，即协议、主机、端口一致；不开放自定义请求头、POST 或跨域凭据。图片字段可返回独立 CDN 的 HTTP(S) 地址，图片由宿主下载；不能用 `ctx.http` 跨域获取 CDN 数据。
+HTTP 请求只开放 GET，沿用来源的 Cookie、User-Agent、代理和超时配置。未设置 API Key 时可按来源设置使用验证服务。只允许请求已配置来源的**同源地址**，即协议、主机、端口一致；不开放自定义请求头、POST 或跨域凭据。图片字段可返回独立 CDN 的 HTTP(S) 地址，图片由宿主下载；不能用 `ctx.http` 跨域获取 CDN 数据。
 
 没有 `fetch`、`require`、Node.js、文件系统、进程或任意模块导入。不要依赖 `URL`、浏览器 DOM 等未提供的 Web API；拼接查询可使用 `encodeURIComponent`。每次搜索／详情调用各自最多 12 次 HTTP 请求、60 秒总耗时、10 秒脚本执行预算（不计宿主 HTTP 等待），JS 内存 32 MiB、栈 512 KiB。单响应及 HTML 选择结果最多 3 MiB，返回结果最多 1 MiB、64 个字段，每字段最多 256 KiB。
 
