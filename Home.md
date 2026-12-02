@@ -6,6 +6,7 @@
 
 ## 近期更新与常用指南
 
+- **[26.12.02](https://github.com/li-peifeng/NGi/releases/tag/v26.12.02)** 可在[演员详情直接编辑姓名、TMDB ID 和简介](PRO演员管理与Emby自动补齐#编辑演员资料)，[重名检测](自定义演员映射与AVDB#用于重名演员检测)会优先推荐已保存的自定义名称。应用与主屏幕图标已换成新版橙白徽标，[账号头像](首次配置与界面#创建账号和登录)上传上限提高到 5 MB。
 - **[26.12.01.2](https://github.com/li-peifeng/NGi/releases/tag/v26.12.01.2)** 正片和预告片直接播放失败时会[自动切换兼容模式](PRO媒体管理#浏览与播放)；[重名合并](PRO演员管理与Emby自动补齐#tmdb-id-冲突与合并结果)保留同片不同角色，并列出需复核的作品。
 - **[26.12.01.1](https://github.com/li-peifeng/NGi/releases/tag/v26.12.01.1)** [自定义源可单独设置 API Key](源插件使用与规则#配置插件-api-key)，新增 5 种 [PRO 配色](PRO演员管理与Emby自动补齐#pro-主题)；[挂载的空目录检查](CloudDrive2文件操作#自动清理空目录)遇临时错误可重试。
 - **[26.12.01](https://github.com/li-peifeng/NGi/releases/tag/v26.12.01)** PRO 演员管理新增[重名演员管理](PRO演员管理与Emby自动补齐#重名演员管理)，也可从演员的[库内作品打开详情并播放正片](PRO演员管理与Emby自动补齐#查看库内作品并播放)。
