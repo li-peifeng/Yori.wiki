@@ -6,6 +6,9 @@
 
 ## 近期更新与常用指南
 
+- **[26.12.03.1](https://github.com/li-peifeng/NGi/releases/tag/v26.12.03.1)** 源插件可设置[兜底整理分类](源插件使用与规则#配置兜底整理分类)，普通番号序号不足三位会[补零](命名规则#番号与输出身份)，[原地重刮](刮削记录与重试#重刮已有影片时的洗版与-nfo)用新资料覆盖 NFO。
+- **[26.12.03](https://github.com/li-peifeng/NGi/releases/tag/v26.12.03)** 重刮已有整理结果会[跳过洗版](洗版旧资源管理#触发和保留范围)，优化 [STRM 旧附属文件清理](洗版旧资源管理#strm-挂载刷新与旧附属文件)和 [Emby 别名合并](PRO演员管理与Emby自动补齐#tmdb-id-冲突与合并结果)，命名的「字段 - 分类」恢复「里番」。
+- **[26.12.02.4](https://github.com/li-peifeng/NGi/releases/tag/v26.12.02.4)** 修复 [Madouqu](数据源与优先级#中文片名与-madouqu)测试、刮削和封面下载报 HTTP 520 的问题。
 - **[26.12.02.3](https://github.com/li-peifeng/NGi/releases/tag/v26.12.02.3)** 修复 [Emby 合并别名](PRO演员管理与Emby自动补齐#tmdb-id-冲突与合并结果)后旧演员署名残留的问题。
 - **[26.12.02.2](https://github.com/li-peifeng/NGi/releases/tag/v26.12.02.2)** [账号头像](首次配置与界面#创建账号和登录)可按主题分别设置，并修复 [CloudDrive2 挂载内的失败影片移动](CloudDrive2文件操作#整理与洗版)。
 - **[26.12.02.1](https://github.com/li-peifeng/NGi/releases/tag/v26.12.02.1)** 修复 [STRM 洗版](洗版旧资源管理#选择要替换的附属文件)在元数据另存时漏清理原片旁旧图片的问题。
