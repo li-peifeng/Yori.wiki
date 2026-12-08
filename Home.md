@@ -2,7 +2,7 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-截至 **2026-12-08**，最新公开 OTA 为 **[26.12.08.3](https://github.com/li-peifeng/NGi/releases/tag/v26.12.08.3)**，Docker `latest` 对应 **[26.12.08.3](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=26.12.08.3)**。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。详见[版本适用范围](版本适用范围)。
+截至 **2026-12-08**，最新公开 OTA 为 **[26.12.08.3](https://github.com/li-peifeng/NGi/releases/tag/v26.12.08.3)**，Docker `latest` 对应 **[26.12.08.5](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=26.12.08.5)**。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。详见[版本适用范围](版本适用范围)。
 
 ## 近期更新与常用指南
 
