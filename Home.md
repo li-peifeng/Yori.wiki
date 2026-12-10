@@ -6,6 +6,10 @@
 
 ## 近期更新与常用指南
 
+- **26.12.10** 在「演员管理」可查[映射表](自定义演员映射与AVDB#从演员管理打开映射表)、改自定义名。在「洗版」可设[回收期限或立即清空所选目录](洗版旧资源管理#回收文件的保留期限和立即清空)。刮削详情新增[重新翻译快捷按钮](刮削记录与重试#仅更新译文)。
+- **26.12.07 至 26.12.09.3** 标准版也可[管理 Emby 演员](PRO演员管理与Emby自动补齐)和设置头像、资料的补齐顺序。影片剧照可按原比例浏览。监控及手动任务使用全局 ThePornDB 密钥的条件见[数据源设置](数据源与优先级)。
+- **26.12.05 至 26.12.06.2** 欧美影片可用 [StashDB 和视频指纹](数据源与优先级#欧美影片的指纹与片名匹配)匹配。启用[按需刮削](数据源与优先级#按需刮削)可在资料齐全后跳过后续站点，排查单次任务可按问题[导出日志](日志与故障排查#分析导出)。[日亚高清海报](日亚商品码OCR与高清搜索)改用 ASIN 或片名和演员查找。
+
 - **[26.12.04.1](https://github.com/li-peifeng/NGi/releases/tag/v26.12.04.1)** 厂商数字前缀统一按[短番号整理目录](命名规则#番号与输出身份)，修复[视频覆盖](整理模式与覆盖策略#覆盖开关相互独立)。[洗版](洗版旧资源管理#选择要替换的附属文件)可将未勾选的图片、剧照、预告片和字幕随新版复用，并清理已空的旧目录。
 - **[26.12.04](https://github.com/li-peifeng/NGi/releases/tag/v26.12.04)** [STRM 洗版](洗版旧资源管理#同名不同后缀的原视频)会核对旧目录内同名的 MP4、MKV 等原片；大型 Emby 库[删除演员关联](PRO演员管理与Emby自动补齐#删除演员与关联)时按页核对。
 - **[26.12.03.3](https://github.com/li-peifeng/NGi/releases/tag/v26.12.03.3)** 新增[自动补齐历史字幕](字幕匹配与命名#ngi-字幕仓库自动补齐)开关和[日志分析导出](日志与故障排查#分析导出)，改进[同名 NFO 写入](NFO与媒体库#修改现有结果)与[小体积原图兜底](图片下载裁剪与水印#缩略图下载策略)。
@@ -34,7 +38,7 @@
 - **26.11.26 PRO** [媒体管理](PRO媒体管理)可扫描本地媒体目录、编辑 NFO 与图片、原地快速刮削及下载附属资源。
 
 > [!IMPORTANT]
-> **26.11.25 PRO 新增演员管理和新增媒体自动补齐。** 自动补齐还需在 Emby 端手动添加「新增媒体」Webhook。首次成功处理回调后，回到 NGi 确认显示「已启用」。见[设置步骤](PRO演员管理与Emby自动补齐#配置-emby-webhook)。
+> **标准版和 PRO 均可使用演员管理。** 要在 Emby 新增影片时自动补齐演员资料，需在 Emby 端手动添加「新增媒体」Webhook。首次成功处理回调后，回到 NGi 确认显示「已启用」。见[设置步骤](PRO演员管理与Emby自动补齐#配置-emby-webhook)。
 
 - 近期版本修复了整文件夹移入时漏掉视频的问题，也支持字幕仓库自动补齐、Passkey 登录和翻译失败筛选。见[目录监控](目录监控)、[字幕匹配与命名](字幕匹配与命名)和[首次配置与界面](首次配置与界面)。
 
@@ -46,7 +50,7 @@
 - [JavDB 登录与网页模式](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)：App 登录同步、网页 Cookie、模式切换与独立来源配置。
 - [监控目录独立设置](https://github.com/li-peifeng/NGi/wiki/目录监控)：每个标签独立选择“使用全局配置”，整理与洗版可分别继承。
 - [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)（**26.7.3**）：网页登录 ChatGPT、账号模型列表、CLI 独立安装更新与回退。
-- [Emby / Magic Tools 联动](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)与[日亚商品码 OCR](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)：安装与配置专题。
+- [Emby / Magic Tools 联动](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)与[日亚高清海报搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)：安装与配置专题。
 
 ## 第一次使用
 
@@ -67,8 +71,9 @@
 | [目录挂载与权限](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E6%8C%82%E8%BD%BD%E4%B8%8E%E6%9D%83%E9%99%90) | 宿主与容器路径、持久目录、NAS、权限排查 |
 | [首次配置与界面](https://github.com/li-peifeng/NGi/wiki/%E9%A6%96%E6%AC%A1%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%95%8C%E9%9D%A2) | 登录、菜单、设置标签与配置作用域 |
 | [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/%E6%89%8B%E5%8A%A8%E4%BB%BB%E5%8A%A1%E4%B8%8E%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86) | 文件浏览、扫描、创建批次、独立配置 |
-| [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削) | 从 Emby 影片菜单创建 NGi 任务、Docker/原生路径映射与独立密钥管理 |
+| [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削) | 从 Emby 单个影片或跨目录多选视频提交 NGi 任务、设置路径映射与联动密钥 |
 | [许可证与 PRO 激活](许可证与PRO激活) | 本机授权、心跳状态、激活与换绑 |
+| [演员管理与 Emby 自动补齐](PRO演员管理与Emby自动补齐) | 配置演员来源、合并重名演员、补齐 Emby 人物资料 |
 | [PRO 媒体管理](PRO媒体管理) | 媒体索引、影片资料、图片编辑、原地刮削与文件管理 |
 | [目录监控](https://github.com/li-peifeng/NGi/wiki/%E7%9B%AE%E5%BD%95%E7%9B%91%E6%8E%A7) | 性能/兼容模式、检查周期、目录独立配置 |
 | [刮削记录与重试](https://github.com/li-peifeng/NGi/wiki/%E5%88%AE%E5%89%8A%E8%AE%B0%E5%BD%95%E4%B8%8E%E9%87%8D%E8%AF%95) | 状态、详情、来源修正、重刮与重新整理 |
@@ -79,7 +84,7 @@
 | [自定义演员映射与 AVDB](https://github.com/li-peifeng/NGi/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%BC%94%E5%91%98%E6%98%A0%E5%B0%84%E4%B8%8EAVDB) | 自定义名字、别名、JSON 导出、AVDB 导入 |
 | [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新) | ChatGPT 授权、模型、CLI 安装更新与回退（26.7.3） |
 | [命名规则](https://github.com/li-peifeng/NGi/wiki/%E5%91%BD%E5%90%8D%E8%A7%84%E5%88%99) | 完整变量表、Jinja2、分类、分集、分辨率与预览 |
-| [日亚商品码 OCR 与高清搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索) | 开启方法、查询顺序、数字校验、超时与回退 |
+| [日亚高清海报搜索](日亚商品码OCR与高清搜索) | Tenhow ASIN 直查、片名与演员搜索、高清海报回退 |
 | [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南) | 记录操作与扫描模式、图片重下、字幕搜索、重新翻译及可选洗版 |
 | [图片下载裁剪与水印](https://github.com/li-peifeng/NGi/wiki/%E5%9B%BE%E7%89%87%E4%B8%8B%E8%BD%BD%E8%A3%81%E5%89%AA%E4%B8%8E%E6%B0%B4%E5%8D%B0) | 主图、高清海报、裁剪策略、水印与独立裁剪工具 |
 | [字幕匹配与命名](https://github.com/li-peifeng/NGi/wiki/%E5%AD%97%E5%B9%95%E5%8C%B9%E9%85%8D%E4%B8%8E%E5%91%BD%E5%90%8D) | 同目录、本地库、在线下载、位置与覆盖 |

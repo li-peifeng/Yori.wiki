@@ -43,7 +43,7 @@ environment:
 
 使用 PostgreSQL 后，配置、账号、文件映射、媒体、NFO、图片与 OTA 仍依赖持久目录。PostgreSQL 自身的数据卷或备份应单独维护。
 
-PostgreSQL 的参考数据存储还可保存演员映射原文与别名查询。26.11.25 的 PRO 补齐队列与操作说明见 [PRO 演员管理](PRO演员管理与Emby自动补齐)。
+PostgreSQL 的参考数据存储还可保存演员映射原文与别名查询。演员资料和补齐队列的操作说明见[演员管理与 Emby 自动补齐](PRO演员管理与Emby自动补齐)。
 
 ## 旧 JSON 后台迁移
 

@@ -21,7 +21,7 @@
 
 - [许可证与 PRO 激活](许可证与PRO激活)
 - [PRO 媒体管理](PRO媒体管理)
-- [PRO 演员管理与 Emby Webhook](PRO演员管理与Emby自动补齐)
+- [演员管理与 Emby Webhook](PRO演员管理与Emby自动补齐)
 
 - [数据源与优先级](https://github.com/li-peifeng/NGi/wiki/数据源与优先级)
 - [源插件使用与规则](https://github.com/li-peifeng/NGi/wiki/源插件使用与规则)
@@ -52,4 +52,4 @@
 - [Codex 登录与 CLI 更新](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)（26.7.3）
 
 - [重新整理使用指南](https://github.com/li-peifeng/NGi/wiki/重新整理使用指南)
-- [日亚商品码 OCR 与高清搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)
+- [日亚高清海报搜索](https://github.com/li-peifeng/NGi/wiki/日亚商品码OCR与高清搜索)

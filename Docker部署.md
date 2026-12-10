@@ -8,6 +8,8 @@
 
 2026-12-10 核对：公开应用 OTA 为 **[26.12.10](https://github.com/li-peifeng/NGi/releases/tag/v26.12.10)**，Docker `latest` 对应 **[26.12.09](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=26.12.09)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
+安装 **26.12.10** 时，低于 **26.12.09** 的基础镜像需先更新。若 Compose 固定了旧标签，先改为 `leolitaly/mdc-ngi:26.12.09`，拉取镜像并保留原挂载重建容器，再到 NGi 的「更新」安装应用 OTA。[本次发布说明](https://github.com/li-peifeng/NGi/releases/tag/v26.12.10)
+
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
 ## 完整 Compose 示例
