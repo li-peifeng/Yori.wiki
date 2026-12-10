@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-12-10 核对：公开应用 OTA 为 **[26.12.10.2](https://github.com/li-peifeng/NGi/releases/tag/v26.12.10.2)**，Docker `latest` 对应 **[26.12.09](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=26.12.09)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
+2026-12-10 核对：公开应用 OTA 为 **[26.12.10.3](https://github.com/li-peifeng/NGi/releases/tag/v26.12.10.3)**，Docker `latest` 对应 **[26.12.09](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=26.12.09)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
 安装 **26.12.10.1** 时，低于 **26.12.09** 的基础镜像需先更新。若 Compose 固定了旧标签，先改为 `leolitaly/mdc-ngi:26.12.09`，拉取镜像并保留原挂载重建容器，再到 NGi 的「更新」安装应用 OTA。[本次发布说明](https://github.com/li-peifeng/NGi/releases/tag/v26.12.10.1)
 
