@@ -2,11 +2,11 @@
 
 [Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home) · [元数据翻译与映射](https://github.com/li-peifeng/NGi/wiki/元数据翻译与映射) · [版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)
 
-> 适用范围：公开 [26.7.3](https://github.com/li-peifeng/NGi/releases/tag/v26.7.3) 应用版。低于 26.7.0 的基础镜像需先更新；登录凭证与托管 CLI 随 `/data` 持久保存。
+> 本地 Codex CLI 自公开版 [26.7.3](https://github.com/li-peifeng/NGi/releases/tag/v26.7.3) 起可用。登录凭证与托管 CLI 随 `/data` 持久保存。更新当前应用时请核对[基础镜像要求](Docker部署)。
 
 ## 用途与配置入口
 
-打开“设置 → 系统 → OpenAI 相关配置”，把“调用方式”改为“本地 Codex CLI”。它可用于标题／简介翻译、AI 命名模板和分类正则生成。这里的“本地”指在 NGi 后端运行 CLI，模型调用仍需要联网。
+打开“设置 → 系统 → 设置 → OpenAI 相关配置”，把“调用方式”改为“本地 Codex CLI”。它可用于标题／简介翻译、AI 命名模板和分类正则生成。这里的“本地”指在 NGi 后端运行 CLI，模型调用仍需要联网。
 
 标题／简介翻译还需在相应作用域的“元数据”设置中启用“翻译标题”或“翻译简介”，并选择 OpenAI 引擎。系统中的调用方式、账号和模型用于 OpenAI 调用；Google、DeepL 仍使用各自配置。监控目录、手动任务可独立配置元数据翻译开关和提示词，使用时应检查该任务实际采用的全局或独立设置。
 
@@ -76,4 +76,4 @@ CLI 独立更新不会覆盖镜像内程序或用户自己安装的 CLI，也不
 
 ---
 
-文档核对：2026-11-14。功能交付范围见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
+本页更新于 2026-12-11。功能交付范围见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围)。
