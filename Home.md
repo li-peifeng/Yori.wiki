@@ -2,7 +2,7 @@
 
 欢迎使用 **MDC-NGi（NGi，Next Generation innovation）**。NGi 用于识别影片、从多个来源获取元数据、整理媒体文件，并生成供媒体库使用的 NFO、海报、背景图和字幕。
 
-截至 **2026-12-16**，最新公开 OTA 为 **[2026.180](https://github.com/li-peifeng/NGi/releases/tag/v2026.180)**，Docker `latest` 对应 **[2026.179](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=2026.179)**。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。详见[版本适用范围](版本适用范围)。
+截至 **2026-12-16**，最新公开 OTA 为 **[2026.181](https://github.com/li-peifeng/NGi/releases/tag/v2026.181)**，Docker `latest` 对应 **[2026.179](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=2026.179)**。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。详见[版本适用范围](版本适用范围)。
 
 **应用接入**　[番号刮削 API（PRO）](番号刮削API) 从 **26.12.14.1** 起支持按番号同步获取资料和图片。查看 [curl 请求](番号刮削API#用-curl-查询一个番号)、[Python 图片解码](番号刮削API#用-python-取得图片内容)和[错误码](番号刮削API#失败处理)。从 Emby 提交实际视频任务，请用[Emby 联动](Emby与Magic-Tools联动刮削)。
 
