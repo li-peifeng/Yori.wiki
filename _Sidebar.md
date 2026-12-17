@@ -10,6 +10,7 @@
 ### 刮削与自动整理
 
 - [手动任务与文件管理](https://github.com/li-peifeng/NGi/wiki/手动任务与文件管理)
+- [API 接口总表与调用示例](https://github.com/li-peifeng/NGi/wiki/API接口)
 - [番号刮削 API（PRO）](https://github.com/li-peifeng/NGi/wiki/番号刮削API)
 - [Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)
 - [目录监控](https://github.com/li-peifeng/NGi/wiki/目录监控)

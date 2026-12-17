@@ -33,6 +33,8 @@ NFO 是与媒体一起保存的 XML 元数据，包含片名、番号、简介�
 
 命名模板控制显示标题；映射与翻译先产生最终字段，再影响 NFO。[Emby 演员补齐](PRO演员管理与Emby自动补齐)在 Emby 中更新演员资料。
 
+要输出 Jasna LTX 档位，请在「设置 → 整理 → 命名」打开「启用 Jasna 画质探测」和「将画质档位写入 NFO 标签」。识别到 High 时可写入 `LTX-High`，已识别的快速模式写入 `LTX-Fast`。只识别到 Lada 时不添加 LTX 档位。[命名变量](命名规则#jasna-ltx-画质)
+
 ## STRM 原片大小
 
 [26.6.7](https://github.com/li-peifeng/NGi/releases/tag/v26.6.7) 起，“设置 → 刮削 → NFO”底部提供“STRM 原片大小”，默认关闭，独立于洗版。全局、监控目录和手动任务可分别保存。开启后通过 NGi 可访问的 CD2 挂载文件属性读取原片字节数，保存到对应 NFO 与刮削记录；不探测视频、不访问播放链接，也不修改 STRM 内容。
@@ -63,7 +65,7 @@ PRO 用户可在 NGi 的[媒体管理](PRO媒体管理)中浏览本地媒体、�
 
 ## 从 Emby 提交 NGi 刮削任务
 
-支持配套联动功能的构建中，管理员可通过 Magic Tools 的 Emby Web 影片菜单创建 NGi 原地手动任务。安装、允许目录、密钥和路径映射的完整步骤见[Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)；该指南标明了插件及 NGi 构建的适用范围。
+支持配套联动功能的构建中，管理员可通过 Magic Tools 的 Emby Web 影片菜单提交 NGi 刮削任务。请先在「设置 → 系统 → API」核对联动模式和目录。安装、允许目录、密钥和路径映射的完整步骤见[Emby / Magic Tools 联动刮削](https://github.com/li-peifeng/NGi/wiki/Emby与Magic-Tools联动刮削)；该指南标明了插件及 NGi 构建的适用范围。
 
 ## 修改现有结果
 
@@ -77,4 +79,4 @@ PRO 用户可在 NGi 的[媒体管理](PRO媒体管理)中浏览本地媒体、�
 
 ---
 
-本页更新于 2026-12-11。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

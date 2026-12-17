@@ -8,7 +8,7 @@
 
 2026-12-17 核对：公开应用 OTA 为 **[2026.186](https://github.com/li-peifeng/NGi/releases/tag/v2026.186)**，Docker `latest` 对应 **[2026.179](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=2026.179)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
-安装 **26.12.14.1** OTA 时，基础镜像需为 **26.12.09** 或更高版本。已使用该镜像可直接到 NGi 的「更新」安装。若 Compose 固定了更早的标签，先改为 `leolitaly/mdc-ngi:26.12.09`，拉取镜像并用原挂载重建容器。[本次发布说明](https://github.com/li-peifeng/NGi/releases/tag/v26.12.14.1)
+安装 [2026.186 OTA](https://github.com/li-peifeng/NGi/releases/tag/v2026.186) 需要 **2026.179** 或更高版本的基础镜像。仍使用旧日期版或较早年度版时，先[更新基础镜像](#更新基础镜像)，再打开 NGi 的「更新」安装应用。若 Compose 固定了旧标签，可先改成 `leolitaly/mdc-ngi:2026.179`。重建时保留原 `/data`、媒体挂载和已绑定的设备标识。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -83,4 +83,4 @@ Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无�
 
 ---
 
-本页更新于 2026-12-14。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
