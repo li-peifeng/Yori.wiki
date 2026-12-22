@@ -81,7 +81,7 @@ docker compose logs --tail=200 yori
 
 Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无需新增授权回调端口。已有镜像不能仅凭 Wiki 说明认定已内置 CLI；安装条件见[Codex 指南](https://github.com/li-peifeng/Yori/wiki/Codex登录与CLI更新)。
 
-首次进入需创建账号。当前认证使用持久化账号文件，旧教程中的 `MDC_USERNAME`、`MDC_PASSWORD`、`MDC_SESSION_SECRET` 不再是当前账号配置方法。
+当前认证使用持久化账号文件，首次进入需创建账号。
 
 ---
 
