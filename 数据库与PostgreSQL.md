@@ -1,6 +1,6 @@
 # SQLite、PostgreSQL 与数据库切换
 
-[Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home) · [完整目录](https://github.com/li-peifeng/NGi/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/NGi/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+[Wiki 首页](https://github.com/li-peifeng/Yori/wiki/Home) · [完整目录](https://github.com/li-peifeng/Yori/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/Yori/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 默认 SQLite
 
@@ -26,7 +26,7 @@ PostgreSQL 的「测试数据库连接」会连接所填数据库并执行 `SELE
 
 保存只写入独立 `database.json`，不立即切换连接池，也不取消当前任务。“重启刮削线程”不同于重启整个后端；切库必须重启后端/容器。
 
-切换连接不会自动把旧数据库的全部任务复制到新库。需要保留任务历史时，按[备份恢复与迁移](https://github.com/li-peifeng/NGi/wiki/%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D%E4%B8%8E%E8%BF%81%E7%A7%BB)规划恢复，在切换后的目标库中核对记录。
+切换连接不会自动把旧数据库的全部任务复制到新库。需要保留任务历史时，按[备份恢复与迁移](https://github.com/li-peifeng/Yori/wiki/%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D%E4%B8%8E%E8%BF%81%E7%A7%BB)规划恢复，在切换后的目标库中核对记录。
 
 ## 环境变量优先级
 
@@ -34,7 +34,7 @@ PostgreSQL 的「测试数据库连接」会连接所填数据库并执行 `SELE
 
 ```yaml
 environment:
-  NG_DATABASE_URL: "postgresql://ngi_user:URL_ENCODED_PASSWORD@postgres:5432/ngi?sslmode=prefer"
+  NG_DATABASE_URL: "postgresql://yori_user:URL_ENCODED_PASSWORD@postgres:5432/yori?sslmode=prefer"
 ```
 
 连接串中的用户名、密码和库名特殊字符需要 URL 编码。Docker 服务名 `postgres` 要能在同一网络解析；`127.0.0.1` 不是其它数据库容器。TLS 可按配置使用 `require` 或 `verify-full`，证书路径需在容器内存在。
@@ -53,4 +53,4 @@ PostgreSQL 的参考数据存储还可保存演员映射原文与别名查询。
 
 ---
 
-本页更新于 2026-12-11。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-11。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

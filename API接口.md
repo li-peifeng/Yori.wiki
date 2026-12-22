@@ -1,8 +1,10 @@
-# NGi API 接口
+# Yori API 接口
 
 [Wiki 首页](Home) · [番号查询与图片](番号刮削API) · [Emby 联动](Emby与Magic-Tools联动刮削) · [演员 Webhook](PRO演员管理与Emby自动补齐#配置-emby-webhook) · [Avdb API](https://github.com/li-peifeng/AVdb-Only/wiki/API接口)
 
-按 [NGi 2026.186](https://github.com/li-peifeng/NGi/releases/tag/v2026.186) 整理。下表覆盖「设置 → 系统 → API → 接口目录」的 **277 个方法与路径组合**，另列 **5 个仅限网页登录的密钥管理操作** 和 **1 个图片 HEAD 请求**。目录中的一项命名用例查询固定返回 `404`，已在[命名与水印](#命名与水印)标明替代方法。数量按业务方法统计，同一路径的 GET 和 POST 分开计算，框架自动响应的 HEAD、OPTIONS 不单列。
+按 Yori [2026.194](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.194) 镜像核对。下表覆盖「设置 → 系统 → API → 接口目录」的 **285 个方法与路径组合**，另列 **5 个仅限网页登录的密钥管理操作** 和 **1 个图片 HEAD 请求**。目录中的一项命名用例查询固定返回 `404`，已在[命名与水印](#命名与水印)标明替代方法。数量按业务方法统计，同一路径的 GET 和 POST 分开计算，框架自动响应的 HEAD、OPTIONS 不单列。
+
+本文示例使用 `/api/yori/` 访问媒体接口。旧媒体接口路径继续可用，所需权限、API Key 和返回格式保持不变。接口数量按功能计算，兼容路径只计一次。
 
 ## 选一个入口
 
@@ -18,7 +20,7 @@
 
 ## 密钥与地址
 
-1. 登录 NGi，打开 **设置 → 系统 → API → 新建 API Key**。为每个应用取一个名称，选「限定范围」，勾选用到的请求方法和路径。只有确实需要管理整台实例的应用才选择「全部接口」。
+1. 登录 Yori，打开 **设置 → 系统 → API → 新建 API Key**。为每个应用取一个名称，选「限定范围」，勾选用到的请求方法和路径。只有确实需要管理整台实例的应用才选择「全部接口」。
 2. 点「生成密钥」，立即复制保存。以后可直接编辑权限或停用。重置会立即作废旧值，需同步更换调用端的密钥。创建和使用 API Key 需要有效的 [PRO 授权](许可证与PRO激活)。
 3. 在页底「接口目录」按关键词、分类、方法查找。复制地址会带上当前网页的协议、主机和端口。将 `{id}` 等路径参数换成上一步返回的实际值，查询参数放在 `?` 后。同一个路径的读取、写入和删除需要分别授权。
 4. 使用 HTTPS 或可信内网。请求头选 `X-API-Key: <密钥>` 或 `Authorization: Bearer <密钥>` 之一。API Key 不放进 URL，勿同时带两种请求头。服务端脚本可省略 `Origin`，浏览器请同源调用。
@@ -34,20 +36,20 @@
 
 ## 第一次调用
 
-以下示例使用 Bash。把 `NGI_BASE` 设为 NGi 网页的基础地址，末尾不加斜杠。示例用同一 Docker 网络中的服务名。从宿主机调用时改成发布到宿主机的地址。第二条查询需要 `GET /api/manual-jobs` 权限。
+以下示例使用 Bash。把 `YORI_BASE` 设为 Yori 网页的基础地址，末尾不加斜杠。示例用同一 Docker 网络中的服务名。从宿主机调用时改成发布到宿主机的地址。第二条查询需要 `GET /api/manual-jobs` 权限。
 
 ```bash
-export NGI_BASE='http://ngi:19218'
-read -rsp 'NGi API Key: ' NGI_API_KEY
+export YORI_BASE='http://yori:19218'
+read -rsp 'Yori API Key: ' YORI_API_KEY
 printf '\n'
-export NGI_API_KEY
+export YORI_API_KEY
 ```
 
 ```sh
-curl -fsS "$NGI_BASE/api/version"
+curl -fsS "$YORI_BASE/api/version"
 printf '\n'
-curl -fsS -G "$NGI_BASE/api/manual-jobs" \
-  -H "X-API-Key: $NGI_API_KEY" \
+curl -fsS -G "$YORI_BASE/api/manual-jobs" \
+  -H "X-API-Key: $YORI_API_KEY" \
   --data-urlencode 'page=1' --data-urlencode 'page_size=10'
 ```
 
@@ -59,8 +61,8 @@ import os
 from urllib.request import Request, urlopen
 
 def read(path):
-    req = Request(os.environ["NGI_BASE"] + path, headers={
-        "Authorization": "Bearer " + os.environ["NGI_API_KEY"]
+    req = Request(os.environ["YORI_BASE"] + path, headers={
+        "Authorization": "Bearer " + os.environ["YORI_API_KEY"]
     })
     with urlopen(req, timeout=30) as response:
         return json.load(response)
@@ -78,7 +80,7 @@ else:
 
 - **输入**栏以 `?` 开头的是 URL 查询参数，表中用顿号分列字段，实际用 `&` 连接并对值编码。未标明格式的写请求使用 `Content-Type: application/json` 和 JSON 对象。`ids[]` 表示字段 `ids` 的值是数组。横线表示除路径和鉴权外不需额外参数。
 - **结果**栏列出主要字段、文件类型或实际影响。先检查 HTTP 状态码和 `Content-Type`。部分写操作成功后只返回空响应或 `null`。接收入队后仍要查询状态。文件、日志和流式响应按对应格式读取。
-- 文件和目录均用 **NGi 可访问的绝对路径**。Docker 用户填写容器内路径。`{id}`、`{file}`、`{token}` 等取自对应资源或预览，不要把磁盘路径直接拼到 ID 位置。
+- 文件和目录均用 **Yori 可访问的绝对路径**。Docker 用户填写容器内路径。`{id}`、`{file}`、`{token}` 等取自对应资源或预览，不要把磁盘路径直接拼到 ID 位置。
 
 ## 接口索引
 
@@ -325,6 +327,14 @@ else:
 | `POST /api/config/system/test-openai` | 测试 OpenAI 兼容接口 | `api_key`，可加 `api_base`、`model` | `success`、`message`、`latency_ms`、`prompt`、`reply` |
 | `GET /api/config/common` | 读取通用、监控和洗版设置 | — | `common` 分区对象 |
 | `PUT /api/config/common` | 保存通用、监控和洗版设置 | `common` 完整配置对象 | 保存后重新读取确认 |
+| `GET /api/config/subtitle-repository/status` | 查看官方字幕库 | — | 同步状态、数量、时间、离线可用性和占用空间 |
+| `POST /api/config/subtitle-repository/sync` | 请求立即同步 | `{}` | `accepted` 表示本次请求是否被接受，请再查询状态 |
+| `GET /api/config/system/file-permissions/roots` | 查询允许修正权限的媒体目录 | — | `roots` 和 `job` |
+| `GET /api/config/system/file-permissions/status` | 查询权限预检或修正进度 | — | `job` |
+| `POST /api/config/system/file-permissions/test` | 在临时目录测试权限 | `root_id`、`config` | 权限测试结果 |
+| `POST /api/config/system/file-permissions/preview` | 预检现有媒体的权限 | `root_id`、`kind`、`recursive`、已保存的 `config` | 预检任务，记录其 `id` 并查询进度 |
+| `POST /api/config/system/file-permissions/run` | 确认并执行修正 | 已完成的预检任务 `id`、`confirm: true` | 修正任务，会修改文件或目录权限 |
+| `POST /api/config/system/file-permissions/cancel` | 请求停止预检或修正 | 任务 `id` | 任务状态 |
 | `GET /api/config/download` | 读取下载设置 | — | `download` 分区对象 |
 | `PUT /api/config/download` | 保存下载设置 | `download` 完整配置对象 | 保存后重新读取确认 |
 | `GET /api/config/metadata` | 读取元数据设置 | — | `metadata` 分区对象 |
@@ -345,7 +355,7 @@ else:
 
 **配置写入通则。** 先 GET 同一路径，保留完整可编辑分区，修改目标字段后 PUT。省略字段可能恢复默认值。敏感分区请勿贴到日志或公开工单。保存后再次读取确认。`system` 中的 `database_runtime` 表示运行状态，测试连接时直接发送 `database` 的内容。[配置参数参考](配置参数参考) · [数据库与 PostgreSQL](数据库与PostgreSQL) · [Codex 登录与 CLI 更新](Codex登录与CLI更新)
 
-`openai-models` 接收上游模型服务的 `api_key` 和可选 `api_base`，与请求头中的 NGi API Key 分开。Codex 请求的 `path` 是 CLI 路径。安装前先检查版本，随后原样传回 `latest_version` 作为 `version`。
+`openai-models` 接收上游模型服务的 `api_key` 和可选 `api_base`，与请求头中的 Yori API Key 分开。Codex 请求的 `path` 是 CLI 路径。安装前先检查版本，随后原样传回 `latest_version` 作为 `version`。
 
 ## 数据源
 
@@ -426,24 +436,24 @@ else:
 | `POST /api/config/metadata/actor-overrides/avdb` | 将自定义演员映射同步至 AVDB | 可用 `{}` 沿用设置，或传 `base_url`、`api_token` | 远端接收和变更数量 |
 | `DELETE /api/config/metadata/actor-overrides/avdb` | 清除 AVDB 中已导入的演员映射 | 可用 `{}` 沿用设置，或传 `base_url`、`api_token` | 删除 `AVDB` 端映射并返回数量 |
 
-自定义仓库先调用 `test-actor-mapping` 验证，在返回的 `valid_for_seconds` 有效期内保存。`actor-overrides` 操作 NGi 的本地自定义映射，`actor-overrides/avdb` 操作远端 AVDB 的映射，执行 DELETE 前请核对目标。[映射设置与导出](自定义演员映射与AVDB)
+自定义仓库先调用 `test-actor-mapping` 验证，在返回的 `valid_for_seconds` 有效期内保存。`actor-overrides` 操作 Yori 的本地自定义映射，`actor-overrides/avdb` 操作远端 AVDB 的映射，执行 DELETE 前请核对目标。[映射设置与导出](自定义演员映射与AVDB)
 
 ## 元数据
 
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
-| `GET /api/mdcngi/metadata/capabilities` | 查看单源刮削支持的数据源和功能 | — | 可用来源和功能 |
-| `POST /api/mdcngi/metadata/search` | 在指定数据源搜索影片 | `provider`、`number` | `candidates`、`warnings` |
-| `POST /api/mdcngi/metadata/fetch` | 从指定数据源获取影片资料 | 单源请求 | 影片资料，歧义时可返回候选 |
-| `POST /api/mdcngi/metadata/native/fetch` | 获取单源影片资料并保留原始评分 | 单源请求 | 含原始评分的资料 |
-| `GET /api/mdcngi/metadata-batches` | 列出单源刮削批次 | — | 批次列表 |
-| `POST /api/mdcngi/metadata-batches` | 创建单源刮削批次 | `scan_id`、`provider`、`items[]`（`item_id`、`number`） | 单源批次 |
-| `POST /api/mdcngi/metadata-batches/native` | 创建保留原始评分的单源刮削批次 | 同单源批次 | 保留原始评分的批次 |
-| `GET /api/mdcngi/metadata-batches/{id}` | 查看单源刮削批次进度和结果 | — | 批次状态和条目 |
-| `POST /api/mdcngi/metadata-batches/{id}/apply` | 校验并提取单源刮削批次结果 | `item_ids[]` | 通过校验的结果 |
-| `POST /api/mdcngi/metadata-batches/{id}/cancel` | 取消单源刮削批次 | — | 取消状态 |
-| `POST /api/mdcngi/metadata-batches/{id}/retry` | 重试单源刮削批次 | `item_ids[]`，可加 `choices[]`（`item_id`、`url`） | 重试状态 |
-| `DELETE /api/mdcngi/metadata-batches/{id}` | 删除单源刮削批次 | — | 删除结果 |
+| `GET /api/yori/metadata/capabilities` | 查看单源刮削支持的数据源和功能 | — | 可用来源和功能 |
+| `POST /api/yori/metadata/search` | 在指定数据源搜索影片 | `provider`、`number` | `candidates`、`warnings` |
+| `POST /api/yori/metadata/fetch` | 从指定数据源获取影片资料 | 单源请求 | 影片资料，歧义时可返回候选 |
+| `POST /api/yori/metadata/native/fetch` | 获取单源影片资料并保留原始评分 | 单源请求 | 含原始评分的资料 |
+| `GET /api/yori/metadata-batches` | 列出单源刮削批次 | — | 批次列表 |
+| `POST /api/yori/metadata-batches` | 创建单源刮削批次 | `scan_id`、`provider`、`items[]`（`item_id`、`number`） | 单源批次 |
+| `POST /api/yori/metadata-batches/native` | 创建保留原始评分的单源刮削批次 | 同单源批次 | 保留原始评分的批次 |
+| `GET /api/yori/metadata-batches/{id}` | 查看单源刮削批次进度和结果 | — | 批次状态和条目 |
+| `POST /api/yori/metadata-batches/{id}/apply` | 校验并提取单源刮削批次结果 | `item_ids[]` | 通过校验的结果 |
+| `POST /api/yori/metadata-batches/{id}/cancel` | 取消单源刮削批次 | — | 取消状态 |
+| `POST /api/yori/metadata-batches/{id}/retry` | 重试单源刮削批次 | `item_ids[]`，可加 `choices[]`（`item_id`、`url`） | 重试状态 |
+| `DELETE /api/yori/metadata-batches/{id}` | 删除单源刮削批次 | — | 删除结果 |
 
 **单源请求**包含 `provider` 和 `number`，可带 `url`、`image_evidence` 和 `theporndb_context`。先查看 `capabilities`，再按返回的来源标识搜索。遇到多个候选时，核对候选详情地址再用 `url` 指定。只需要按番号返回结果的应用，建议用[番号刮削 API](番号刮削API)。
 
@@ -453,19 +463,19 @@ else:
 
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
-| `GET /api/mdcngi/metadata/automatic/capabilities` | 查看自动刮削支持的功能 | — | 选源能力、来源上限及凭据有效期 |
-| `POST /api/mdcngi/metadata/automatic/selection` | 预览按当前规则选择的数据源 | `number`、`category`，可加 `detail_url` | 选源预览，不请求站点 |
-| `POST /api/mdcngi/metadata/automatic/fetch` | 按当前规则自动获取影片资料 | 自动请求 | 资料和结果凭据 |
-| `POST /api/mdcngi/metadata/automatic/native/fetch` | 自动获取影片资料并保留原始评分 | 自动请求 | 原始评分及结果凭据 |
-| `GET /api/mdcngi/metadata/automatic/receipts/{id}` | 读取自动刮削结果凭据 | — | 有效期内的结果凭据 |
-| `GET /api/mdcngi/metadata/automatic/batches` | 列出自动刮削批次 | — | 批次列表 |
-| `POST /api/mdcngi/metadata/automatic/batches` | 创建自动刮削批次 | `scan_id`、`items[]`（`item_id`、`input`） | 自动批次 |
-| `POST /api/mdcngi/metadata/automatic/batches/native` | 创建保留原始评分的自动刮削批次 | 同自动批次 | 保留原始评分的批次 |
-| `GET /api/mdcngi/metadata/automatic/batches/{id}` | 查看自动刮削批次进度和结果 | — | 批次状态和条目 |
-| `POST /api/mdcngi/metadata/automatic/batches/{id}/apply` | 校验并提取自动刮削批次结果 | `item_ids[]` | 通过校验的结果 |
-| `POST /api/mdcngi/metadata/automatic/batches/{id}/cancel` | 取消自动刮削批次 | — | 取消状态 |
-| `POST /api/mdcngi/metadata/automatic/batches/{id}/retry` | 重试自动刮削批次 | `item_ids[]` | 重试状态 |
-| `DELETE /api/mdcngi/metadata/automatic/batches/{id}` | 删除自动刮削批次 | — | 删除结果 |
+| `GET /api/yori/metadata/automatic/capabilities` | 查看自动刮削支持的功能 | — | 选源能力、来源上限及凭据有效期 |
+| `POST /api/yori/metadata/automatic/selection` | 预览按当前规则选择的数据源 | `number`、`category`，可加 `detail_url` | 选源预览，不请求站点 |
+| `POST /api/yori/metadata/automatic/fetch` | 按当前规则自动获取影片资料 | 自动请求 | 资料和结果凭据 |
+| `POST /api/yori/metadata/automatic/native/fetch` | 自动获取影片资料并保留原始评分 | 自动请求 | 原始评分及结果凭据 |
+| `GET /api/yori/metadata/automatic/receipts/{id}` | 读取自动刮削结果凭据 | — | 有效期内的结果凭据 |
+| `GET /api/yori/metadata/automatic/batches` | 列出自动刮削批次 | — | 批次列表 |
+| `POST /api/yori/metadata/automatic/batches` | 创建自动刮削批次 | `scan_id`、`items[]`（`item_id`、`input`） | 自动批次 |
+| `POST /api/yori/metadata/automatic/batches/native` | 创建保留原始评分的自动刮削批次 | 同自动批次 | 保留原始评分的批次 |
+| `GET /api/yori/metadata/automatic/batches/{id}` | 查看自动刮削批次进度和结果 | — | 批次状态和条目 |
+| `POST /api/yori/metadata/automatic/batches/{id}/apply` | 校验并提取自动刮削批次结果 | `item_ids[]` | 通过校验的结果 |
+| `POST /api/yori/metadata/automatic/batches/{id}/cancel` | 取消自动刮削批次 | — | 取消状态 |
+| `POST /api/yori/metadata/automatic/batches/{id}/retry` | 重试自动刮削批次 | `item_ids[]` | 重试状态 |
+| `DELETE /api/yori/metadata/automatic/batches/{id}` | 删除自动刮削批次 | — | 删除结果 |
 
 **自动请求**以 `number` 和 `category` 为基础，可加 `detail_url`、`initial_dmm_cid`、`theporndb_context`。先以 `{"number":"ABC-001","category":"jav_censored"}` 预览选源。批次条目中的 `input` 也是该请求对象。有效期内用凭据 ID 取回结果。
 
@@ -473,18 +483,18 @@ else:
 
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
-| `GET /api/mdcngi/metadata/composite/capabilities` | 查看多源刮削支持的功能 | — | `sources`、`categories` 和凭据有效期 |
-| `POST /api/mdcngi/metadata/composite/fetch` | 合并指定数据源的影片资料 | 多源请求 | 合并资料和结果凭据 |
-| `POST /api/mdcngi/metadata/composite/native/fetch` | 合并多源影片资料并保留原始评分 | 多源请求 | 原始评分及结果凭据 |
-| `GET /api/mdcngi/metadata/composite/receipts/{id}` | 读取多源刮削结果凭据 | — | 有效期内的结果凭据 |
-| `GET /api/mdcngi/metadata/composite/batches` | 列出多源刮削批次 | — | 批次列表 |
-| `POST /api/mdcngi/metadata/composite/batches` | 创建多源刮削批次 | `scan_id`、`items[]`（`item_id`、`number`、`category`、`sources[]`） | 多源批次 |
-| `POST /api/mdcngi/metadata/composite/batches/native` | 创建保留原始评分的多源刮削批次 | 同多源批次 | 保留原始评分的批次 |
-| `GET /api/mdcngi/metadata/composite/batches/{id}` | 查看多源刮削批次进度和结果 | — | 批次状态和条目 |
-| `POST /api/mdcngi/metadata/composite/batches/{id}/apply` | 校验并提取多源刮削批次结果 | `item_ids[]` | 通过校验的结果 |
-| `POST /api/mdcngi/metadata/composite/batches/{id}/cancel` | 取消多源刮削批次 | — | 取消状态 |
-| `POST /api/mdcngi/metadata/composite/batches/{id}/retry` | 重试多源刮削批次 | `item_ids[]`，可加 `choices[]`（`item_id`、`source`、`url`） | 重试状态 |
-| `DELETE /api/mdcngi/metadata/composite/batches/{id}` | 删除多源刮削批次 | — | 删除结果 |
+| `GET /api/yori/metadata/composite/capabilities` | 查看多源刮削支持的功能 | — | `sources`、`categories` 和凭据有效期 |
+| `POST /api/yori/metadata/composite/fetch` | 合并指定数据源的影片资料 | 多源请求 | 合并资料和结果凭据 |
+| `POST /api/yori/metadata/composite/native/fetch` | 合并多源影片资料并保留原始评分 | 多源请求 | 原始评分及结果凭据 |
+| `GET /api/yori/metadata/composite/receipts/{id}` | 读取多源刮削结果凭据 | — | 有效期内的结果凭据 |
+| `GET /api/yori/metadata/composite/batches` | 列出多源刮削批次 | — | 批次列表 |
+| `POST /api/yori/metadata/composite/batches` | 创建多源刮削批次 | `scan_id`、`items[]`（`item_id`、`number`、`category`、`sources[]`） | 多源批次 |
+| `POST /api/yori/metadata/composite/batches/native` | 创建保留原始评分的多源刮削批次 | 同多源批次 | 保留原始评分的批次 |
+| `GET /api/yori/metadata/composite/batches/{id}` | 查看多源刮削批次进度和结果 | — | 批次状态和条目 |
+| `POST /api/yori/metadata/composite/batches/{id}/apply` | 校验并提取多源刮削批次结果 | `item_ids[]` | 通过校验的结果 |
+| `POST /api/yori/metadata/composite/batches/{id}/cancel` | 取消多源刮削批次 | — | 取消状态 |
+| `POST /api/yori/metadata/composite/batches/{id}/retry` | 重试多源刮削批次 | `item_ids[]`，可加 `choices[]`（`item_id`、`source`、`url`） | 重试状态 |
+| `DELETE /api/yori/metadata/composite/batches/{id}` | 删除多源刮削批次 | — | 删除结果 |
 
 **多源请求**包含 `number`、`category` 和 `sources`，可加 `theporndb_context`。这里的 `sources` 是对象数组，每项有 `source` 和可选的 `url`。自动和多源共用的分类值见 `composite/capabilities` 的 `categories`。需要文件上下文的来源可传 `{"kind":"source","source":"/media/in/ABC-001.strm"}` 作为 `theporndb_context`。未选用这类来源时省略此字段。
 
@@ -492,16 +502,16 @@ else:
 
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
-| `POST /api/mdcngi/filename/parse` | 解析文件名中的番号等信息 | `source` | 文件名解析结果 |
-| `POST /api/mdcngi/media/probe` | 探测媒体文件信息 | `source`，可加 `replace_probe_id` | 探测标识和媒体信息 |
-| `POST /api/mdcngi/batch/scan` | 扫描待整理的媒体文件 | `directory`，可加 `recursive`、`apply_filters` | `scan_id` 和条目 |
-| `POST /api/mdcngi/batch/plan` | 生成批量整理计划 | `scan_id`、`items[]`（`item_id`、`test_case`），可加 `replace_plan_ids[]` | 逐项整理计划 |
-| `POST /api/mdcngi/batch/probes/apply` | 校验并应用批量媒体探测结果 | `scan_id`、`items[]`（`item_id`、`probe_id`） | 校验后的探测结果 |
-| `GET /api/mdcngi/organize/automatic/capabilities` | 查看自动整理支持的功能 | — | 自动整理能力及限制 |
-| `GET /api/mdcngi/organize/automatic/assets-capabilities` | 查看自动整理支持的资源类型 | — | 资源类型及限制 |
-| `GET /api/mdcngi/organize/automatic/batch-capabilities` | 查看自动批量整理支持的功能 | — | 批量整理能力及限制 |
-| `POST /api/mdcngi/organize/plan` | 预览单个文件的整理计划 | `source` 加 `test_case` 或 `test_case_id`，详见下文 | 预览结果和 `plan_id` |
-| `POST /api/mdcngi/organize/execute` | 执行整理计划并写入文件 | `plan_id` | 实际执行结果，可能改动文件 |
+| `POST /api/yori/filename/parse` | 解析文件名中的番号等信息 | `source` | 文件名解析结果 |
+| `POST /api/yori/media/probe` | 探测媒体文件信息 | `source`，可加 `replace_probe_id` | 探测标识和媒体信息 |
+| `POST /api/yori/batch/scan` | 扫描待整理的媒体文件 | `directory`，可加 `recursive`、`apply_filters` | `scan_id` 和条目 |
+| `POST /api/yori/batch/plan` | 生成批量整理计划 | `scan_id`、`items[]`（`item_id`、`test_case`），可加 `replace_plan_ids[]` | 逐项整理计划 |
+| `POST /api/yori/batch/probes/apply` | 校验并应用批量媒体探测结果 | `scan_id`、`items[]`（`item_id`、`probe_id`） | 校验后的探测结果 |
+| `GET /api/yori/organize/automatic/capabilities` | 查看自动整理支持的功能 | — | 自动整理能力及限制 |
+| `GET /api/yori/organize/automatic/assets-capabilities` | 查看自动整理支持的资源类型 | — | 资源类型及限制 |
+| `GET /api/yori/organize/automatic/batch-capabilities` | 查看自动批量整理支持的功能 | — | 批量整理能力及限制 |
+| `POST /api/yori/organize/plan` | 预览单个文件的整理计划 | `source` 加 `test_case` 或 `test_case_id`，详见下文 | 预览结果和 `plan_id` |
+| `POST /api/yori/organize/execute` | 执行整理计划并写入文件 | `plan_id` | 实际执行结果，可能改动文件 |
 
 **计划再执行。** `source` 为单个文件路径，`directory` 为扫描目录。单项计划选择 `test_case` 或 `test_case_id`，可传 `extra_metadata`、`filename_parse_id`、`media_probe_id`、`copy_subtitles`、`overwrite_subtitles`、`download_images`、`download_sidecars`。按资料来源选用 `single_metadata_id`、`automatic_metadata_id` 或 `composite_metadata_id`，不要混用。先核对预览，确认目标路径和覆盖行为后再执行或送入[整理队列](#整理队列)。计划被使用或文件发生变化时重新规划。
 
@@ -509,17 +519,17 @@ else:
 
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
-| `GET /api/mdcngi/organize/automatic/queue-capabilities` | 查看自动整理队列支持的功能 | — | 队列版本、批量与存储上限 |
-| `GET /api/mdcngi/jobs` | 列出整理队列中的任务 | ? `page`、`page_size`、`status`、`search` | `items`、`total`、`page`、`page_size`、`paused` |
-| `POST /api/mdcngi/jobs` | 提交单条整理计划 | `plan_id` | 队列任务 |
-| `POST /api/mdcngi/jobs/batch` | 批量提交整理计划 | `plan_ids[]` | `count`、`items` |
-| `POST /api/mdcngi/jobs/automatic` | 提交自动整理任务 | `plan_id`（自动整理计划） | 队列任务 |
-| `POST /api/mdcngi/jobs/automatic/batch` | 批量提交自动整理任务 | `plan_ids[]`（自动整理计划） | 批量入队结果 |
-| `POST /api/mdcngi/jobs/control` | 暂停或恢复整理队列 | `paused` 布尔值 | `paused` |
-| `GET /api/mdcngi/jobs/{id}` | 查看整理任务详情 | — | 状态、任务资料和执行结果 |
-| `POST /api/mdcngi/jobs/{id}/cancel` | 取消整理任务 | — | 取消结果 |
-| `POST /api/mdcngi/jobs/{id}/retry` | 重试整理任务 | — | 重试后的任务 |
-| `DELETE /api/mdcngi/jobs/{id}` | 删除整理任务 | — | `deleted` |
+| `GET /api/yori/organize/automatic/queue-capabilities` | 查看自动整理队列支持的功能 | — | 队列版本、批量与存储上限 |
+| `GET /api/yori/jobs` | 列出整理队列中的任务 | ? `page`、`page_size`、`status`、`search` | `items`、`total`、`page`、`page_size`、`paused` |
+| `POST /api/yori/jobs` | 提交单条整理计划 | `plan_id` | 队列任务 |
+| `POST /api/yori/jobs/batch` | 批量提交整理计划 | `plan_ids[]` | `count`、`items` |
+| `POST /api/yori/jobs/automatic` | 提交自动整理任务 | `plan_id`（自动整理计划） | 队列任务 |
+| `POST /api/yori/jobs/automatic/batch` | 批量提交自动整理任务 | `plan_ids[]`（自动整理计划） | 批量入队结果 |
+| `POST /api/yori/jobs/control` | 暂停或恢复整理队列 | `paused` 布尔值 | `paused` |
+| `GET /api/yori/jobs/{id}` | 查看整理任务详情 | — | 状态、任务资料和执行结果 |
+| `POST /api/yori/jobs/{id}/cancel` | 取消整理任务 | — | 取消结果 |
+| `POST /api/yori/jobs/{id}/retry` | 重试整理任务 | — | 重试后的任务 |
+| `DELETE /api/yori/jobs/{id}` | 删除整理任务 | — | `deleted` |
 
 这里的 ID 属于整理队列。手动任务和刮削记录分别查 `/api/manual-jobs` 和 `/api/tasks`。先取得可执行的 `plan_id`，按计划类型选普通或自动入口。批量自动提交每次 1–50 个不同的计划。暂停使用 `{"paused":true}`，恢复改为 `false`。
 

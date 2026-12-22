@@ -2,14 +2,14 @@
 
 [Wiki 首页](Home) · [全部 API 接口](API接口) · [数据源与优先级](数据源与优先级) · [PRO 激活](许可证与PRO激活)
 
-> **适用版本**　从 **[26.12.14.1](https://github.com/li-peifeng/NGi/releases/tag/v26.12.14.1)** 起可用，启用与调用需要 PRO 授权。找不到入口时，先[检查更新](更新升级与回退)。
+> **适用版本**　从 **[26.12.14.1](https://github.com/li-peifeng/Yori/releases/tag/v26.12.14.1)** 起可用，启用与调用需要 PRO 授权。找不到入口时，先[检查更新](更新升级与回退)。
 
-把一个番号发给 `POST /api/integrations/metadata/scrape`，NGi 在同一次请求里返回影片资料、图片地址和可选的图片内容。调用方无需挂载视频目录，也无需轮询。每次查询都会重新获取影片资料。
+把一个番号发给 `POST /api/integrations/metadata/scrape`，Yori 在同一次请求里返回影片资料、图片地址和可选的图片内容。调用方无需挂载视频目录，也无需轮询。每次查询都会重新获取影片资料。
 
 | 你想做什么 | 使用哪个入口 | 去哪里看结果 |
 | --- | --- | --- |
 | 输入番号，给自己的应用取标题、演员、封面等 | 本页的番号刮削 API | 直接读 HTTP 响应中的 JSON |
-| 在 Emby 里选中视频，交给 NGi 整理 | [Emby / Magic Tools 联动](Emby与Magic-Tools联动刮削) | NGi 手动任务和刮削记录 |
+| 在 Emby 里选中视频，交给 Yori 整理 | [Emby / Magic Tools 联动](Emby与Magic-Tools联动刮削) | Yori 手动任务和刮削记录 |
 | 给已完成的影片更新海报、字幕或预告片 | [自定义刮削](刮削记录与重试#自定义刮削) | 原文件目录及刮削记录 |
 
 ## 启用
@@ -18,7 +18,7 @@
 
 1. 在 **2026.186** 打开「设置 → 系统 → API」。点「新建 API Key」，填写应用名称，选「限定范围」并勾选「番号刮削」即 `POST /api/integrations/metadata/scrape`。
 2. 点「生成密钥」，立即复制保存。**只需授权这一个接口即可查番号。** 关闭弹窗后不能再查看明文。要更换密钥，重置后同步更新调用端。
-3. 在「番号刮削 API」卡片复制接口地址。两个容器在同一 Docker 网络、NGi 服务名为 `ngi` 时，可用 `http://ngi:19218` 作为基础地址。示例 Compose 映射到宿主机的地址为 `http://127.0.0.1:19448`。容器内的 `127.0.0.1` 指向容器自身。
+3. 在「番号刮削 API」卡片复制接口地址。两个容器在同一 Docker 网络、Yori 服务名为 `yori` 时，可用 `http://yori:19218` 作为基础地址。示例 Compose 映射到宿主机的地址为 `http://127.0.0.1:19448`。容器内的 `127.0.0.1` 指向容器自身。
 4. 请求头二选一，使用 `Authorization: Bearer <密钥>` 或 `X-API-Key: <密钥>`。不要同时发送，也不要把密钥放进 URL。
 
 **旧版迁移。** 早期版本在「设置 → 系统 → 设置」生成的番号专用密钥仍可查询影片。重置或关闭专用密钥只影响该密钥。若要停止全部查询，还需停用或收回其他 API Key 的番号查询权限，包括「全部接口」密钥。
@@ -32,20 +32,20 @@
 
 ## 发起查询
 
-先将完整接口地址和密钥分别放入调用环境的 `NGI_URL` 和 `NGI_API_KEY`。以下 Bash 示例按同一 Docker 网络中的服务名填写地址。在宿主机运行时，请把 `http://ngi:19218` 换成实际的网页地址，例如 `http://127.0.0.1:19448`。终端读取密钥时不会回显。把 `ABC-001` 换成数据源能查到的番号。
+先将完整接口地址和密钥分别放入调用环境的 `YORI_URL` 和 `YORI_API_KEY`。以下 Bash 示例按同一 Docker 网络中的服务名填写地址。在宿主机运行时，请把 `http://yori:19218` 换成实际的网页地址，例如 `http://127.0.0.1:19448`。终端读取密钥时不会回显。把 `ABC-001` 换成数据源能查到的番号。
 
 ```bash
-export NGI_URL='http://ngi:19218/api/integrations/metadata/scrape'
-read -rsp 'NGi API Key: ' NGI_API_KEY
+export YORI_URL='http://yori:19218/api/integrations/metadata/scrape'
+read -rsp 'Yori API Key: ' YORI_API_KEY
 printf '\n'
-export NGI_API_KEY
+export YORI_API_KEY
 ```
 
 ### 用 curl 查询一个番号
 
 ```sh
-curl -sS "$NGI_URL" \
-  -H "Authorization: Bearer $NGI_API_KEY" \
+curl -sS "$YORI_URL" \
+  -H "Authorization: Bearer $YORI_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"number":"ABC-001"}'
 ```
@@ -54,9 +54,9 @@ curl -sS "$NGI_URL" \
 
 | JSON 字段 | 用法 |
 | --- | --- |
-| `number` | 必填字符串，每次一个番号。支持普通番号、FC2、欧美日期番号等。由 NGi 识别分类。 |
+| `number` | 必填字符串，每次一个番号。支持普通番号、FC2、欧美日期番号等。由 Yori 识别分类。 |
 | `sources` | 可选字符串数组，最多 32 个不同的来源 ID。省略或传空数组时沿用 API 的来源顺序。 |
-| `include_images` | 可选布尔值，默认 `false`。设为 `true` 时，NGi 下载并校验图片，将图片内容一并放进 JSON。 |
+| `include_images` | 可选布尔值，默认 `false`。设为 `true` 时，Yori 下载并校验图片，将图片内容一并放进 JSON。 |
 | `include_hd_poster` | 可选布尔值，默认 `false`。设为 `true` 时额外查询高清海报，普通海报仍保留。 |
 | `translate` | 可选布尔值，默认 `true`。按照全局设置翻译标题和简介。设为 `false` 可跳过本次翻译。 |
 
@@ -101,7 +101,7 @@ curl -sS "$NGI_URL" \
 - `number` 是确认后的番号。简介等可选标量缺失时为 `null`，列表缺失时为 `[]`。
 - `metadata` 还包括原始演员名 `original_actors`，以及 `category`、`year`、`director`、`series`、`publisher`、`source`、`website`、`trailer`、`javdb_id`、`dmm_cid`。评分和票数是数字，时长和年份是字符串。
 - `images.cover` 为封面，`images.poster` 为独立海报，`images.stills` 为剧照列表。只提供来源给出的图片。没有独立海报时，可按需使用封面。部分站点的图片地址有访问限制或需要解密。
-- 发送 `{"number":"ABC-001","include_images":true}` 可额外取得 `image_data`，结构与 `images` 相同。每张图片为 `data:image/jpeg;base64,...` 这类 Data URL，逗号后为 Base64 内容。需要原始文件时，取逗号后的部分解码。NGi 会处理支持的 JavDB 加密图片。
+- 发送 `{"number":"ABC-001","include_images":true}` 可额外取得 `image_data`，结构与 `images` 相同。每张图片为 `data:image/jpeg;base64,...` 这类 Data URL，逗号后为 Base64 内容。需要原始文件时，取逗号后的部分解码。Yori 会处理支持的 JavDB 加密图片。
 - 每次最多内嵌封面、普通海报、高清海报和前 12 张剧照，合计限额 20 MiB（Base64 编码前）。图片超限、超时或无效时，相关位置为 `null`，剧照顺序保持，`warnings` 给出提示，已获取的资料仍会返回。
 
 ### 用 Python 取得图片内容
@@ -117,10 +117,10 @@ from urllib.request import Request, urlopen
 
 payload = {"number": "ABC-001", "include_hd_poster": True, "include_images": True}
 request = Request(
-    os.environ["NGI_URL"],
+    os.environ["YORI_URL"],
     data=json.dumps(payload).encode(),
     headers={
-        "Authorization": "Bearer " + os.environ["NGI_API_KEY"],
+        "Authorization": "Bearer " + os.environ["YORI_API_KEY"],
         "Content-Type": "application/json",
     },
 )
@@ -162,11 +162,11 @@ if picture:
 - `images.hd_poster` 返回高清原图地址，`image_data.hd_poster` 返回已核对的同一张图片内容。下载设置中的来源开关、海报最低尺寸和日亚发行日期限制均生效。
 - 命中时，`metadata.hd_poster` 给出来源和原图宽高，例如 `{"source":"Tenhow","width":800,"height":1200}`。保留原图方向，不做裁剪。
 - 未启用来源、未找到合适的海报、核对未通过或搜索超时时，`images.hd_poster` 为 `null`，`metadata` 中没有 `hd_poster` 字段，`warnings` 给出提示。调用方可依次选用 `images.hd_poster`、`images.poster`、`images.cover`。
-- 即使只请求地址，NGi 也会按需读取图片进行尺寸和内容核对。补查到的 Tenhow 演员目录只用于本次请求，不写回本地。省略 `include_hd_poster` 时不会触发这些操作。
+- 即使只请求地址，Yori 也会按需读取图片进行尺寸和内容核对。补查到的 Tenhow 演员目录只用于本次请求，不写回本地。省略 `include_hd_poster` 时不会触发这些操作。
 
 ## 标题和简介翻译
 
-只传番号即可沿用 NGi 的[全局标题和简介翻译开关](元数据翻译与映射#自动翻译)、语言判断、主备引擎和各字段的提示词。即使传入 `"translate":true`，已关闭的字段也不会请求翻译。需要原文时发送 `{"number":"ABC-001","translate":false}`，不会调用翻译引擎。
+只传番号即可沿用 Yori 的[全局标题和简介翻译开关](元数据翻译与映射#自动翻译)、语言判断、主备引擎和各字段的提示词。即使传入 `"translate":true`，已关闭的字段也不会请求翻译。需要原文时发送 `{"number":"ABC-001","translate":false}`，不会调用翻译引擎。
 
 - `metadata.title` 和 `metadata.outline` 返回处理后的文字。来源提供的原始标题和简介保留在 `original_title` 和 `original_plot`。
 - `metadata.translated_by.title` 和 `metadata.translated_by.outline` 分别给出最终提供译文的引擎。未启用、无需翻译、缺少原文或翻译失败时对应值为 `null`。
@@ -177,7 +177,7 @@ if picture:
 
 接口按本页的[并发与数据源](#并发与数据源)设置选源，沿用字段优先级、演员和标签映射等规则。仅按番号查询，不读取视频、计算文件指纹或使用监控目录的独立设置。不调用裁剪、水印、字幕、整理或通知流程。
 
-查询结果只在本次响应中返回。NGi 不创建手动批次或刮削记录，也不把影片资料、图片或 NFO 写入媒体目录。响应带有 `Cache-Control: no-store`。需要保留内容时由调用方自行保存。
+查询结果只在本次响应中返回。Yori 不创建手动批次或刮削记录，也不把影片资料、图片或 NFO 写入媒体目录。响应带有 `Cache-Control: no-store`。需要保留内容时由调用方自行保存。
 
 ## 失败处理
 
@@ -190,7 +190,7 @@ if picture:
 | 400 | `invalid_request` / `invalid_number` | 检查请求格式和番号。 |
 | 400 | `invalid_sources` | 检查来源 ID、数量及重复项。 |
 | 401 | `unauthorized` | 检查密钥是否启用、请求头是否唯一。 |
-| 403 | `pro_required` | 请先激活或恢复 NGi 的 PRO 版授权。 |
+| 403 | `pro_required` | 请先激活或恢复 Yori 的 PRO 版授权。 |
 | 403 | `insufficient_scope` | 为这把密钥授予番号刮削的 POST 权限。 |
 | 404 | `not_found` | 所有来源都未匹配该番号。 |
 | 409 | `config_changed` | 刮削期间配置发生变化，请重试。 |

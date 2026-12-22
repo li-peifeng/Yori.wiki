@@ -1,1 +1,1 @@
-[版本适用范围](https://github.com/li-peifeng/NGi/wiki/版本适用范围) · [完整更新日志](https://github.com/li-peifeng/NGi/blob/main/CHANGELOG.md)
+[版本适用范围](https://github.com/li-peifeng/Yori/wiki/版本适用范围) · [完整更新日志](https://github.com/li-peifeng/Yori/blob/main/CHANGELOG.md) · [Telegram 交流群 @yorionly](https://t.me/yorionly) · [发布频道 @yori_releases](https://t.me/yori_releases)

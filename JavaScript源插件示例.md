@@ -2,7 +2,7 @@
 
 [安装与规则](源插件使用与规则) · [数据源与优先级](数据源与优先级) · [版本适用范围](版本适用范围)
 
-适用：**NGi 26.7.5 及以上**，演员性别标记适用于 **26.11.26.1 及以上**，评分示例适用于 **26.11.29.3 及以上**。脚本由 NGi 内嵌 QuickJS 执行，无需安装 Node.js 或额外依赖。
+适用：**Yori 26.7.5 及以上**，演员性别标记适用于 **26.11.26.1 及以上**，评分示例适用于 **26.11.29.3 及以上**。脚本由 Yori 内嵌 QuickJS 执行，无需安装 Node.js 或额外依赖。
 
 ## 从示例到可用插件
 
@@ -12,14 +12,14 @@
 4. 返回数据源管理，启用该来源，配置并保存地址、Cookie、User-Agent 和代理等；在管理页分别测试搜索、获取以及指定详情链接。
 5. 测试成功后，加入实际任务使用的类别／字段优先级。管理页测试采用已保存的全局来源配置；监控和手动任务的独立设置需要分别启用并排序。
 
-文件必须以 `/* NGi-provider` 元数据注释开头，注释内使用严格 JSON，后面是 `export default` 对象。`search` 和 `detail` 两个函数都必须提供，即使主要使用指定详情链接。元数据公共字段要求与 [规则指南](源插件使用与规则#顶层字段)一致；不要在 JS 元数据中混入 JSON 的搜索、选择器和字段提取规则。
+文件必须以 `/* Yori-provider` 元数据注释开头，注释内使用严格 JSON，后面是 `export default` 对象。`search` 和 `detail` 两个函数都必须提供，即使主要使用指定详情链接。元数据公共字段要求与 [规则指南](源插件使用与规则#顶层字段)一致；不要在 JS 元数据中混入 JSON 的搜索、选择器和字段提取规则。
 
 ## 示例一：HTML 搜索与详情
 
 保存为 `plugin_html_demo.js`。此例读取网页上的番号、标题、演员、标签、封面和剧照；缺少可选图片时不提交该字段。
 
 ```js
-/* NGi-provider
+/* Yori-provider
 {
   "api_version": 1,
   "id": "plugin_html_demo",
@@ -86,7 +86,7 @@ export default {
 保存为 `plugin_api_demo.js`。适用于目标网站提供同源 GET JSON 接口的情况。返回给宿主的详情 URL 在此例中直接是 JSON 详情接口地址。
 
 ```js
-/* NGi-provider
+/* Yori-provider
 {
   "api_version": 1,
   "id": "plugin_api_demo",
@@ -155,7 +155,7 @@ export default {
 保存为 `plugin_embedded_demo.js`。搜索结构与示例一相同，详情页把影片数据放在 `<script type="application/json" id="movie-data">` 中时，可以直接解析其文本。
 
 ```js
-/* NGi-provider
+/* Yori-provider
 {
   "api_version": 1,
   "id": "plugin_embedded_demo",
@@ -223,7 +223,7 @@ export default {
 
 ### 返回评分和评分人数
 
-从 **26.11.29.3** 起，`detail` 可在已有的 `Number`、`Title` 等字段旁返回评分和评分人数。以下示例中原站满分为 10，NGi 会将 8.4 换算为 5 分制的 4.2。
+从 **26.11.29.3** 起，`detail` 可在已有的 `Number`、`Title` 等字段旁返回评分和评分人数。以下示例中原站满分为 10，Yori 会将 8.4 换算为 5 分制的 4.2。
 
 ```js
 return {
@@ -238,7 +238,7 @@ return {
 
 ### 返回演员姓名和性别
 
-若插件的演员名单始终只有女演员或只有男演员，在开头的 `NGi-provider` 元数据分别填写 `"actor_gender": "F"` 或 `"actor_gender": "M"`。继续在 `detail` 中返回 `Actors`。
+若插件的演员名单始终只有女演员或只有男演员，在开头的 `Yori-provider` 元数据分别填写 `"actor_gender": "F"` 或 `"actor_gender": "M"`。继续在 `detail` 中返回 `Actors`。
 
 若名单包含不同性别，可从页面逐人读取并返回 `ActorDetails`。以下代码放在 `detail` 内，沿用该函数已有的 `page`、`number` 和 `title`。示例假设演员链接使用 `.cast a`，其中 `data-gender` 为 `F` 或 `M`。
 
@@ -286,6 +286,6 @@ HTTP 请求只开放 GET，沿用来源的 Cookie、User-Agent、代理和超时
 | 提示详情必须有 Number 和 Title | 核对字段大小写、实际页面结构与上游登录状态 |
 | 显示旧结果 | 测试使用当前运行快照；安装更新后正常重启，再确认“当前运行”版本 |
 
-更新保持 ID 不变，修改插件 `version` 后导入新文件；回退、移除和格式切换参见 [安装与维护](源插件使用与规则)。新插件不需要重新编译 NGi，但新增宿主接口能力仍需要升级应用。
+更新保持 ID 不变，修改插件 `version` 后导入新文件；回退、移除和格式切换参见 [安装与维护](源插件使用与规则)。新插件不需要重新编译 Yori，但新增宿主接口能力仍需要升级应用。
 
 文档核对：2026-11-17。示例用于说明接口和解析方式，需按目标网站修改后测试。

@@ -1,6 +1,6 @@
 # 通知与 Webhook
 
-[Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home) · [完整目录](https://github.com/li-peifeng/NGi/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/NGi/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+[Wiki 首页](https://github.com/li-peifeng/Yori/wiki/Home) · [完整目录](https://github.com/li-peifeng/Yori/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/Yori/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 设置接收端
 
@@ -31,7 +31,7 @@ URL 与 Body 支持模板变量，例如 `{{number}}`。编写时使用该页变
 | 逐条通知（默认） | 每个符合条件的任务结束时 | 该任务的成功或失败模板 |
 | 批次汇总 | 手动批次完成或监控队列清空后 | 符合条件的任务中有失败项就发一次失败汇总，全部成功才发成功汇总 |
 
-NGi 先逐条应用事件、分类和高级条件，再按接收端统计。没有匹配项就不发消息。例如一批成功 8 项、失败 2 项，只勾选失败的接收端会汇总 2 项。想看到完整的成功和失败计数，请同时勾选这两种事件并检查分类和高级条件。
+Yori 先逐条应用事件、分类和高级条件，再按接收端统计。没有匹配项就不发消息。例如一批成功 8 项、失败 2 项，只勾选失败的接收端会汇总 2 项。想看到完整的成功和失败计数，请同时勾选这两种事件并检查分类和高级条件。
 
 ## 编辑模板
 
@@ -81,7 +81,7 @@ NGi 先逐条应用事件、分类和高级条件，再按接收端统计。没�
 ```text
 名称：我的接收端
 请求方式：POST
-URL：https://example.com/ngi-hook
+URL：https://example.com/yori-hook
 请求头：Content-Type = application/json
 事件：finished、failed
 ```
@@ -100,9 +100,9 @@ URL：https://example.com/ngi-hook
 
 ## Telegram 图文和纯文字
 
-单条成功可选「图文」或「纯文字」，两种默认模板使用相同的正文。图文接收端填写机器人的 `sendPhoto` 接口，在「编辑字段」选择 `chat_id` 并填写接收方。NGi 向同一机器人发纯文字、失败或批次文字时会改用 `sendMessage`。编辑过的自定义模板请分别核对聊天 ID。
+单条成功可选「图文」或「纯文字」，两种默认模板使用相同的正文。图文接收端填写机器人的 `sendPhoto` 接口，在「编辑字段」选择 `chat_id` 并填写接收方。Yori 向同一机器人发纯文字、失败或批次文字时会改用 `sendMessage`。编辑过的自定义模板请分别核对聊天 ID。
 
-NGi 可以解码部分来源的加密图片并上传给 Telegram。Telegram 明确拒绝图片内容时，可以改发文字。若遇到鉴权失败、限流或超时，请先查看响应。测试时使用自己控制的机器人和聊天，核对模板和接收权限。
+Yori 可以解码部分来源的加密图片并上传给 Telegram。Telegram 明确拒绝图片内容时，可以改发文字。若遇到鉴权失败、限流或超时，请先查看响应。测试时使用自己控制的机器人和聊天，核对模板和接收权限。
 
 ## 测试与保存
 
@@ -116,4 +116,4 @@ Webhook URL 或请求头可能包含凭据，分享日志和配置前应脱敏�
 
 ---
 
-本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

@@ -1,14 +1,14 @@
 # Docker 部署与日常管理
 
-[Wiki 首页](https://github.com/li-peifeng/NGi/wiki/Home) · [完整目录](https://github.com/li-peifeng/NGi/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/NGi/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+[Wiki 首页](https://github.com/li-peifeng/Yori/wiki/Home) · [完整目录](https://github.com/li-peifeng/Yori/wiki/Home#%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C%E7%9B%AE%E5%BD%95) · [常见问题](https://github.com/li-peifeng/Yori/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 ## 镜像与端口
 
-镜像为 `leolitaly/mdc-ngi`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
+镜像为 `leolitaly/yori`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-12-22 核对：公开应用 OTA 为 **[2026.193](https://github.com/li-peifeng/Yori/releases/tag/v2026.193)**，Docker `latest` 对应 **[2026.194](https://hub.docker.com/r/leolitaly/mdc-ngi/tags?name=2026.194)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
+2026-12-22 核对：公开应用 OTA 为 **[2026.193](https://github.com/li-peifeng/Yori/releases/tag/v2026.193)**，Docker `latest` 对应 **[2026.194](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.194)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
-安装 [2026.186 OTA](https://github.com/li-peifeng/NGi/releases/tag/v2026.186) 需要 **2026.179** 或更高版本的基础镜像。仍使用旧日期版或较早年度版时，先[更新基础镜像](#更新基础镜像)，再打开 NGi 的「更新」安装应用。若 Compose 固定了旧标签，可先改成 `leolitaly/mdc-ngi:2026.179`。重建时保留原 `/data`、媒体挂载和已绑定的设备标识。
+**从旧版升级到 Yori，请先更新 Docker 镜像。** 本次 `2026.194` 只发布镜像。保持原 Compose 项目、服务名、挂载、运行用户和设备标识，在原项目目录拉取镜像并重建应用容器。原镜像渠道同步提供相同版本。旧更新器可能无法从新仓库检查更新，无需手动上传旧 OTA 包。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -16,9 +16,9 @@
 
 ```yaml
 services:
-  ngi:
-    image: leolitaly/mdc-ngi:latest
-    container_name: ngi
+  yori:
+    image: leolitaly/yori:latest
+    container_name: yori
     user: "10001:10001"
     ports:
       - "19218:19218"
@@ -36,11 +36,11 @@ services:
 
 此时界面输入 `/downloads` 和 `/movies`。`./data` 相对于 Compose 文件位置解析。`TZ` 可更换为自己的时区。必须挂载并保留 `/data`；影片可使用示例中的独立挂载，也可放在 `/data/media` 与 `/data/output`。
 
-默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。NAS 若希望减少宿主目录 UID/GID 不匹配造成的权限问题，可使用[公开 README 的 `user: "0:0"` 示例](https://github.com/li-peifeng/NGi#docker-compose)。已有部署升级时沿用原运行用户。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
+默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。NAS 若希望减少宿主目录 UID/GID 不匹配造成的权限问题，可使用[公开 README 的 `user: "0:0"` 示例](https://github.com/li-peifeng/Yori#docker-compose)。已有部署升级时沿用原运行用户。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
 
 ## PRO 版设备标识
 
-新安装可直接使用上面的 Compose。NGi 优先读取硬件 UUID。无法读取时，如果当前部署没有可用的旧标识，NGi 会使用持久数据目录中的安装身份，可直接在「设置 → 系统 → 许可证」激活 PRO。请保留原 `/data`，以便重建容器后沿用同一安装身份。
+新安装可直接使用上面的 Compose。Yori 优先读取硬件 UUID。无法读取时，如果当前部署没有可用的旧标识，Yori 会使用持久数据目录中的安装身份，可直接在「设置 → 系统 → 许可证」激活 PRO。请保留原 `/data`，以便重建容器后沿用同一安装身份。
 
 已激活的旧实例继续保留原数据目录和当前授权所用的设备标识。需要迁往其他设备时，使用[许可证页的换绑流程](许可证与PRO激活#换绑机器)。
 
@@ -50,10 +50,10 @@ services:
 docker compose pull
 docker compose up -d
 docker compose ps
-docker compose logs --tail=200 ngi
-docker compose logs -f ngi
-docker compose stop ngi
-docker compose start ngi
+docker compose logs --tail=200 yori
+docker compose logs -f yori
+docker compose stop yori
+docker compose start yori
 ```
 
 `stop_grace_period: 40s` 为后台工作提供正常退出时间。存在活动任务时，先从界面停止或等待任务完成，再维护容器。
@@ -62,25 +62,27 @@ docker compose start ngi
 
 ## 更新基础镜像
 
+下面的示例服务名为 `yori`。已有实例请把命令中的 `yori` 换成原服务名，继续使用原目录、同一组 Compose 文件和项目名。不要另起一套实例。升级前等待任务结束，记录原镜像摘要并备份配置及数据库。
+
 ```sh
-docker compose pull ngi
-docker compose up -d ngi
+docker compose pull yori
+docker compose up -d yori
 docker compose ps
-docker compose logs --tail=200 ngi
+docker compose logs --tail=200 yori
 ```
 
-保持相同 Compose 文件、项目名、挂载和数据目录。若历史部署使用 `docker compose -p my-ngi`，更新时继续使用相同 `-p`。
+保持相同 Compose 文件、项目名、挂载和数据目录。若历史部署使用 `docker compose -p my-yori`，更新时继续使用相同 `-p`。
 
 固定版本时将 `image` 改为已发布标签。可用标签和 OTA 所要求的最低基础镜像以 Docker Hub、对应 Release 说明及应用更新页面提示为准。
 
 ## 网页更新与镜像更新
 
-兼容的应用代码更新可以在“更新”页面安装。启动器、系统依赖、公钥或数据库结构等基础运行环境变化时，需先更新镜像；不能用反复点击 OTA 代替基础镜像升级。详见[更新升级与回退](https://github.com/li-peifeng/NGi/wiki/%E6%9B%B4%E6%96%B0%E5%8D%87%E7%BA%A7%E4%B8%8E%E5%9B%9E%E9%80%80)。
+兼容的应用代码更新可以在“更新”页面安装。启动器、系统依赖、公钥或数据库结构等基础运行环境变化时，需先更新镜像；不能用反复点击 OTA 代替基础镜像升级。详见[更新升级与回退](https://github.com/li-peifeng/Yori/wiki/%E6%9B%B4%E6%96%B0%E5%8D%87%E7%BA%A7%E4%B8%8E%E5%9B%9E%E9%80%80)。
 
-Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无需新增授权回调端口。已有镜像不能仅凭 Wiki 说明认定已内置 CLI；安装条件见[Codex 指南](https://github.com/li-peifeng/NGi/wiki/Codex登录与CLI更新)。
+Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无需新增授权回调端口。已有镜像不能仅凭 Wiki 说明认定已内置 CLI；安装条件见[Codex 指南](https://github.com/li-peifeng/Yori/wiki/Codex登录与CLI更新)。
 
 首次进入需创建账号。当前认证使用持久化账号文件，旧教程中的 `MDC_USERNAME`、`MDC_PASSWORD`、`MDC_SESSION_SECRET` 不再是当前账号配置方法。
 
 ---
 
-本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/NGi/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
