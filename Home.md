@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/li-peifeng/Yori/main/assets/Yori.png" width="112" alt="Yori"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/li-peifeng/Yori/main/assets/Yori.svg" width="112" alt="Yori"></p>
 
 <h1 align="center">Yori 中文使用手册</h1>
 
