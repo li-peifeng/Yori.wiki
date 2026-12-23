@@ -2,9 +2,9 @@
 
 [Wiki 首页](Home) · [番号查询与图片](番号刮削API) · [Emby 联动](Emby与Magic-Tools联动刮削) · [演员 Webhook](PRO演员管理与Emby自动补齐#配置-emby-webhook) · [Avdb API](https://github.com/li-peifeng/AVdb-Only/wiki/API接口)
 
-按 Yori [2026.194](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.194) 镜像核对。下表覆盖「设置 → 系统 → API → 接口目录」的 **285 个方法与路径组合**，另列 **5 个仅限网页登录的密钥管理操作** 和 **1 个图片 HEAD 请求**。目录中的一项命名用例查询固定返回 `404`，已在[命名与水印](#命名与水印)标明替代方法。数量按业务方法统计，同一路径的 GET 和 POST 分开计算，框架自动响应的 HEAD、OPTIONS 不单列。
+按 Yori [2026.205](https://github.com/li-peifeng/Yori/releases/tag/v2026.205) 的接口目录核对。下表覆盖「设置 → 系统 → API → 接口目录」的 **295 个方法与路径组合**，另列 **5 个仅限网页登录的密钥管理操作** 和 **1 个图片 HEAD 请求**。目录中的一项命名用例查询固定返回 `404`，已在[命名与水印](#命名与水印)标明替代方法。数量按业务方法统计，同一路径的 GET 和 POST 分开计算，框架自动响应的 HEAD、OPTIONS 不单列。
 
-本文示例使用 `/api/yori/` 访问媒体接口。旧媒体接口路径继续可用，所需权限、API Key 和返回格式保持不变。接口数量按功能计算，兼容路径只计一次。
+本文示例使用 `/api/yori/` 访问媒体接口。旧媒体接口路径继续可用，所需权限、API Key 和返回格式保持不变。接口数量按功能计算，兼容路径只计一次。备份和更新的专用请求头仍须按下表原样发送。
 
 ## 选一个入口
 
@@ -87,10 +87,10 @@ else:
 括号内是 API 密钥权限目录的条目数。图片 HEAD 请求和密钥管理操作单独列出。
 
 - [外部联动](#外部联动)（15） · [手动任务](#手动任务)（11） · [刮削记录](#刮削记录)（22） · [监控与洗版](#监控与洗版)（6）
-- [媒体管理](#媒体管理)（19） · [文件与图片](#文件与图片)（8） · [演员管理](#演员管理)（37） · [系统设置](#系统设置)（23）
+- [媒体管理](#媒体管理)（19） · [文件与图片](#文件与图片)（9） · [演员管理](#演员管理)（45） · [系统设置](#系统设置)（31）
 - [数据源](#数据源)（18） · [命名与水印](#命名与水印)（16） · [通知](#通知)（4） · [演员映射](#演员映射)（13）
 - [元数据](#元数据)（12） · [自动刮削](#自动刮削)（13） · [多源刮削](#多源刮削)（12） · [批量整理](#批量整理)（10）
-- [整理队列](#整理队列)（11） · [配置备份](#配置备份)（8） · [配置迁移](#配置迁移)（6） · [运行日志](#运行日志)（2）
+- [整理队列](#整理队列)（11） · [配置备份](#配置备份)（9） · [配置迁移](#配置迁移)（6） · [运行日志](#运行日志)（2）
 - [应用更新](#应用更新)（5） · [授权管理](#授权管理)（6）
 
 [登录后管理密钥](#密钥管理) · [错误处理](#错误处理)
@@ -255,6 +255,7 @@ else:
 | `POST /api/image/crop/preview` | 预览图片裁剪和超分辨率效果 | 同裁剪请求 | `PNG` 预览图 |
 | `GET /api/image/javdb` | 获取并解密 JavDB 图片 | ? `url`（必填） | 解密后的图片 |
 | `GET /server/image` | 按路径读取服务器上的图片 | ? `path`（必填），支持 `If-None-Match` | 图片或 304 |
+| `POST /server/image/preview` | 读取裁剪前的原图 | 请求头 `X-Yori-Crop-URL` 指定图片地址，最长 4096 个字符 | 图片或 204 空响应 |
 | `HEAD /server/image` | 只查图片响应头（目录外） | ? `path`，必填 | 状态码与响应头，无正文 |
 
 `root` 必填，路径作为查询参数时进行 URL 编码。扫描启动后轮询 `is_finished`。裁剪区域 `pixels` 使用 `x`、`y`、`width`、`height`，不加水印时用 `watermarks: []`。`source` 和 `target` 为可访问的路径。
@@ -276,8 +277,16 @@ else:
 | `POST /api/emby-actors/{id}/favorite` | 收藏或取消收藏演员 | `favorite` 布尔值 | 演员收藏状态 |
 | `GET /api/emby-actors/{id}/deletion` | 查看演员关联删除进度 | — | 关联删除状态 |
 | `POST /api/emby-actors/{id}/deletion` | 从影片和合集中移除演员关联 | `name`（当前演员名） | 202，随后查删除状态 |
+| `GET /api/emby-actors/aliases/exclusions` | 读取本地排除的别名 | — | `names[]` |
+| `POST /api/emby-actors/aliases/exclusions` | 排除或恢复完整别名 | `name`、`exclude`（排除传 `true`，恢复传 `false`） | 更新后的 `names[]` |
+| `POST /api/emby-actors/identity/scan` | 核对演员身份及 NFO | 默认返回 JSON，可用 `Accept: application/x-ndjson` 获取进度 | 核对结果含 `token`、`rows[]` 和 `warnings` |
+| `POST /api/emby-actors/identity/fill` | 补齐缺失的 TMDB ID | 核对 `token`、`ids[]`、`confirm: true` | `updated`、`errors[]` |
+| `POST /api/emby-actors/identity/correct` | 更正已有 TMDB ID | 同补齐，另需 `confirmCorrection: true` | `updated`、`errors[]` |
 | `POST /api/emby-actors/duplicates/scan` | 查找重复演员 | — | 扫描 `token` 和重名分组 |
-| `POST /api/emby-actors/duplicates/merge` | 合并选定的重复演员 | `token`、`choices[]`（`key`、`sources[]`、`targetName`、`targetId`） | 合并结果和跳过原因 |
+| `POST /api/emby-actors/duplicates/preview` | 逐片预览合并 | 扫描 `token`、`choices[]`（`key`、`sources[]`、`targetName`、`targetId`），可指定 `mode` | 预览 `token`、`films[]`、`skipped[]` |
+| `POST /api/emby-actors/duplicates/merge` | 合并所选演员 | 沿用预览请求，建议加 `previewToken`，按下文确认操作范围 | 合并结果、错误与跳过原因 |
+| `GET /api/emby-actors/duplicates/history` | 查询合并记录 | — | 按操作分组的 `id`、`time`、`films[]` |
+| `POST /api/emby-actors/duplicates/undo` | 撤销可安全恢复的出演关联转移 | `operation` 填历史记录的 `id`，另传 `confirm: true` | `updated`、`errors[]` |
 | `GET /api/emby-actors/settings` | 检查演员 TMDB 密钥是否已配置 | — | `tmdbConfigured` |
 | `POST /api/emby-actors/settings` | 保存演员 TMDB 密钥 | `tmdbKey` | `tmdbConfigured` |
 | `GET /api/emby-actors/sources` | 查看演员数据源设置 | — | 来源、优先级及测试状态 |
@@ -303,7 +312,13 @@ else:
 | `GET /api/emby-actors/{id}/works/{work_id}/image/thumb` | 获取作品封面 | — | 缩略图 |
 | `GET /api/emby-actors/{id}/works/{work_id}/image/backdrop-{index}` | 按序号获取作品剧照，从 0 开始 | 路径中的 `index` 从 0 开始 | 指定背景图 |
 
-先在「设置 → 连接 → Emby」配置服务器、用户和媒体库。[演员管理](PRO演员管理与Emby自动补齐)使用 Emby 的演员和作品 ID。`missing=1` 查无头像，`hidden=1` 查已隐藏。`ids` 查询参数按 `?ids=12,34` 传值。重名合并先扫描再操作，`sources` 至少选择同一分组的两名演员。`targetId` 有值时必须在所选演员中。
+先在「设置 → 连接 → Emby」配置服务器、用户和媒体库。[演员管理](PRO演员管理与Emby自动补齐)使用 Emby 的演员和作品 ID。`missing=1` 查无头像，`hidden=1` 查已隐藏。`ids` 查询参数按 `?ids=12,34` 传值。
+
+**[核对演员身份](PRO演员管理与Emby自动补齐#核对演员身份)**　先请求 `identity/scan`。一次选择 1～100 个不同的演员 ID。只为 `ready` 项补齐，核实新旧值后才对 `correction` 项执行更正。核对结果有效期为 30 分钟，写入时会重新检查。下一批请重新核对。
+
+**[预览和撤销合并](PRO演员管理与Emby自动补齐#预览和撤销合并)**　先调用 `duplicates/scan`。每组 `sources` 至少选择两名演员，`targetId` 有值时必须在所选演员中。用扫描的 `token` 预览，再将预览返回的 `token` 作为 `previewToken` 提交合并，保留原扫描 `token`。预览后范围有变会返回 409。
+
+默认 `mode: "relations"` 只转移出演关联。选择 `metadata` 时，合并请求还需 `confirmMetadata: true`。缺少身份信息时先人工核实，确认后再传 `confirmMissing: true`。撤销只处理历史记录中状态为 `ready` 且复核通过的关联。
 
 **补齐演员资料。** 先向 `POST /api/emby-actors/{id}/completion` 发送 `{"action":"preview"}`。可加 `mode` 为 `profile` 或 `avatar`，可用 `edit`、`progressive` 控制编辑和分步加载。之后带上同一预览的 `token`。
 
@@ -428,7 +443,7 @@ else:
 | `POST /api/config/metadata/update-actor-mapping` | 更新演员映射表 | — | `message` |
 | `POST /api/config/metadata/actor-profile-match` | 匹配演员资料 | `names[]` | 姓名匹配结果 |
 | `GET /api/config/metadata/actor-overrides` | 查询自定义演员映射 | ? `q`、`page`、`view`（`legacy`、`all` 或 `custom`） | 分页候选及自定义名称 |
-| `PUT /api/config/metadata/actor-overrides` | 保存自定义演员映射 | `original_name`、`custom_name` | `success`、`avdb_sync` |
+| `PUT /api/config/metadata/actor-overrides` | 保存自定义演员映射 | `original_name`、`custom_name`，可传 `aliases[]` | `success`、`avdb_sync` |
 | `DELETE /api/config/metadata/actor-overrides` | 删除本地自定义演员映射 | `original_name` | `success` |
 | `GET /api/config/metadata/actor-overrides/export` | 导出自定义演员映射 | — | 自定义映射 `JSON` |
 | `GET /api/config/metadata/actor-overrides/avdb/settings` | 读取 AVDB 映射同步设置 | — | `AVDB` 连接设置 |
@@ -538,6 +553,7 @@ else:
 | 方法与路径 | 用途 | 输入 | 结果 |
 | --- | --- | --- | --- |
 | `POST /api/config-backup` | 通过表单导出、预览或导入备份 | `multipart` 表单，见下文 | 加密文件、预览或导入结果 |
+| `GET /api/config-backup/jobs` | 查看当前会话或密钥的备份任务 | — | `jobs[]`，含任务标识及进度 |
 | `POST /api/config-backup/jobs` | 创建备份导出或分段上传任务 | `action=export` 加 `password`、`confirmation`、`selection`，或 `action=upload` 加 `size` | 备份任务标识及进度 |
 | `GET /api/config-backup/jobs/{id}` | 查看备份任务状态和进度 | — | 任务状态、进度及结果 |
 | `DELETE /api/config-backup/jobs/{id}` | 取消并清理备份任务 | — | `cancelled` |

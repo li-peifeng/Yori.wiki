@@ -4,7 +4,7 @@
 
 在 **Emby Web** 使用管理员账号，可从单个视频的菜单选择「使用 Yori 刮削」，也可多选视频后从顶部工具栏批量提交。Magic Tools 读取各视频的实际路径，应用目录映射后提交给 Yori。可在 Yori 的「手动任务」查看受理结果。
 
-> Yori 26.3.1 已支持从 Emby 单个影片菜单发起刮削。六种整理模式与分集提交见 [Yori 26.11.26.1 发布说明](https://github.com/li-peifeng/Yori/releases/tag/v26.11.26.1)。整组提交还需要在 Emby 安装 [Magic Tools 2026.11.26.231](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) 或后续兼容版本。跨目录多选不同视频需要 **2026.12.7.234** 或更新版。[Magic Tools 更新记录](https://github.com/li-peifeng/AVdb-Only/blob/main/Avdb-Magic-Tools/CHANGELOG.md)
+本文按 [Avdb Magic Tools 2026.12.23.237](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools) 的菜单说明。插件在 Emby 中单独安装，升级 Avdb 或 Yori 不会同时更新它。旧版功能可查 [Magic Tools 更新记录](https://github.com/li-peifeng/AVdb-Only/blob/main/Avdb-Magic-Tools/CHANGELOG.md) 和 [Yori 联动模式说明](https://github.com/li-peifeng/Yori/releases/tag/v26.11.26.1)。
 
 如需在 Emby 新增媒体时自动补齐演员资料，请按 [演员管理与 Emby Webhook 指南](PRO演员管理与Emby自动补齐#配置-emby-webhook)设置 Emby 通知。
 
@@ -23,9 +23,11 @@
 ## 2. 安装或更新 Magic Tools
 
 1. 下载 [Avdb.MagicTools.Plugin.dll](https://raw.githubusercontent.com/li-peifeng/AVdb-Only/refs/heads/main/Avdb-Magic-Tools/Avdb.MagicTools.Plugin.dll)。
-2. 放入 Emby 的 `plugins` 目录，替换旧插件文件。Docker 中通常位于 Emby 配置卷的 `/config/plugins`。
-3. 重启 Emby，使服务器加载新版 DLL。
+2. 如为手动升级，先停止 Emby。将 DLL 放入 Emby 的 `plugins` 目录，替换旧插件文件。Docker 中通常位于 Emby 配置卷的 `/config/plugins`。
+3. 启动或重启 Emby，使服务器加载新版 DLL。
 4. 刷新 Emby Web，打开 **控制台 → 插件 → Avdb Magic Tools → Yori 刮削**。
+
+**已有联动配置可沿用。** 插件读取原有开关、网页地址、密钥和路径映射，下次保存时写入 Yori 配置字段。无需重置密钥或重建 NFO。若同时调整了 Docker 服务名或媒体挂载，先核对下方地址和路径，再提交一部影片检查结果。
 
 更多插件设置、版本要求与故障排查见 [Magic Tools 插件手册](https://github.com/li-peifeng/AVdb-Only/wiki/Emby插件)。安装文件和变更记录见 [Magic Tools 发布说明](https://github.com/li-peifeng/AVdb-Only/tree/main/Avdb-Magic-Tools)。
 
@@ -80,7 +82,7 @@
 | Emby 与 Yori 共享同一个 Docker 用户定义网络 | `http://yori:19218` | `yori` 是 Yori 服务名或该网络内可解析的容器名，`19218` 为容器内网页端口 |
 | 通过 NAS 局域网 IP 和映射端口连接 Yori Docker | `http://192.168.1.10:19448` | Yori 发布了 `19448:19218`，且绑定地址允许从 Emby 访问 |
 
-填写的是 **Yori 网页服务端口**，插件地址填写实际 IP、域名或可解析的服务名。
+插件会自动拼接 `/api/integrations/emby/scrape`，地址只填网页服务根地址，保留实际部署子路径。若端口只绑定到 `127.0.0.1`，其他容器无法通过 NAS 局域网地址访问它。可让两个容器加入同一个网络，使用原服务名和容器内端口。
 
 密钥必须从插件所连接的 **同一个 Yori 实例**生成；填写完成后点击插件页面底部的 **保存**。
 
@@ -173,7 +175,7 @@ Emby 已识别的 CD1、CD2 等分集会一起提交为一条手动任务。分�
 - **复制**复制视频到整理目录，保留原视频。
 - **移动**将视频移至对应整理目录，按全局命名和分类规则归档。
 - **重新整理**按当前视频路径查找成功记录，复用已保存资料，按命名规则重新整理文件和 NFO。
-- **原地整理**保留视频路径和文件名，在影片所在目录写入 NFO、图片等结果。
+- **原地整理**在原目录写入 NFO、图片等结果。若启用外挂字幕参与命名，且后缀模板包含字幕标记，视频文件名可能补上字幕后缀。
 - 联动任务单独关闭番号、图片、字幕三类失败后的媒体移动，避免 Emby 已登记的视频路径因失败移动而失效。
 - 全局配置及既有任务记录不会因提交联动请求而被改写。
 - 已完成文件可以再次提交刮削；同一路径已有活动手动或监控任务时，会拦截重复请求或由队列执行重复保护。
@@ -194,7 +196,7 @@ Emby 已识别的 CD1、CD2 等分集会一起提交为一条手动任务。分�
 
 | 现象 | 检查与处理 |
 | --- | --- |
-| 菜单里没有“使用 Yori 刮削” | 确认插件已更新并重启 Emby、插件设置已启用、Web 页面已刷新、使用管理员账号。单选时打开视频菜单，多选时确认插件至少为 2026.12.7.234 并打开顶部工具栏的「更多」 |
+| 菜单里没有“使用 Yori 刮削” | 确认插件已更新并重启 Emby、插件设置已启用、Web 页面已刷新、使用管理员账号。单选时打开视频菜单，多选时确认插件已更新至 2026.12.23.237 或后续版本 并打开顶部工具栏的「更多」 |
 | Yori 中没有联动设置入口 | 该实例可能尚未包含配套功能；检查实际 Yori 构建和发布说明，插件更新不会给旧 Yori 自动增加接口 |
 | “联动未启用或 API 密钥无效” | 检查同一个 Yori 实例是否启用联动；重置后将最新密钥完整复制到 Emby 并保存；每次重置都会使旧密钥失效 |
 | “请求来源无效” | 包含早期联动实现的 Yori 构建可能误判局域网或反向代理地址；更新到包含来源校验修复的 Yori 前端，反向代理保留正确的 Host |
@@ -202,7 +204,7 @@ Emby 已识别的 CD1、CD2 等分集会一起提交为一条手动任务。分�
 | “Yori 找不到该视频”或文件被过滤 | 核对映射左侧是否匹配 Emby 真实文件根目录、Yori 是否挂载同一份媒体，并检查扩展名、大小和文件名过滤规则 |
 | 只提交了一个分集 | 核对 Emby 是否把这些视频识别为同一影片的分集，且两端已更新到支持整组提交的版本 |
 | “已有活动任务／刮削记录” | 在 Yori 中查看原任务的状态和日志，等待其完成后再决定是否重新提交 |
-| “无法确认提交结果”或 Emby 返回空响应 | 更新 Magic Tools 至 `2026.11.6.229` 或后续兼容版本，刷新 Web，并检查 Yori 手动任务及 Emby 日志中的具体错误 |
+| “无法确认提交结果”或 Emby 返回空响应 | 更新 Magic Tools 并重启 Emby，刷新 Web，并检查 Yori 手动任务及 Emby 日志中的具体错误 |
 | 连接失败或超时 | 从 Emby 服务器／容器的网络环境检查 Yori 网页地址、端口绑定、Docker 网络、防火墙和反向代理；先确认是否已创建任务 |
 | 任务已经创建但后来失败 | 联动提交已完成，打开对应 Yori 刮削记录排查实际失败阶段，保留原记录后决定是否重试 |
 | macOS SMB 保存图片时报 `Operation not supported (os error 45)` | 包含早期图片同步实现的构建可能遇到强制同步不兼容；使用包含 macOS SMB 同步修复的 Yori 构建，并核对任务日志 |
@@ -211,7 +213,9 @@ Emby 已识别的 CD1、CD2 等分集会一起提交为一条手动任务。分�
 
 ## 9. 专用提交 API
 
-需要自行集成时，可向 Yori 网页服务发送：
+从 Emby 按条目 ID 调用时，请用[插件接口](https://github.com/li-peifeng/AVdb-Only/wiki/Magic-Tools-接口参考) `POST /Plugins/AvdbMagicTools/Items/{Id}/YoriScrape`，并使用 Emby 管理员身份。插件负责读取并映射文件路径。
+
+直接按文件路径提交时，向 **Yori 网页服务**发送下面的请求。同一任务只选一种提交方式。
 
 ```http
 POST /api/integrations/emby/scrape
@@ -239,4 +243,4 @@ Content-Type: application/json
 
 ---
 
-本页更新于 2026-12-14。部署与版本边界见[版本适用范围](版本适用范围)。
+本页更新于 2026-12-23。部署与版本边界见[版本适用范围](版本适用范围)。

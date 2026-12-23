@@ -8,7 +8,7 @@
 
 2026-12-23 核对：公开应用 OTA 为 **[2026.205](https://github.com/li-peifeng/Yori/releases/tag/v2026.205)**，Docker `latest` 对应 **[2026.201](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.201)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
-**从旧版升级到 Yori，请先更新 Docker 镜像。** 本次 `2026.194` 只发布镜像。保持原 Compose 项目、服务名、挂载、运行用户和设备标识，在原项目目录拉取镜像并重建应用容器。原镜像渠道同步提供相同版本。旧更新器可能无法从新仓库检查更新，无需手动上传旧 OTA 包。
+**已有部署先核对镜像仓库。** 原仓库最后同步到 `2026.195`。请在原 Compose 项目中将应用的 `image` 改为 `leolitaly/yori:latest` 或固定版本，再按[更新基础镜像](#更新基础镜像)操作。安装 [2026.205](https://github.com/li-peifeng/Yori/releases/tag/v2026.205) 前，低于 `2026.201` 的镜像需要更新。
 
 容器 Web 端口为 **19218**。宿主端口可自行指定，例如 `"19448:19218"`；此时浏览器访问宿主的 19448。后端服务由容器内部使用，普通部署无需额外暴露。
 
@@ -38,6 +38,10 @@ services:
 
 默认镜像用户为 `10001:10001`，示例显式写出便于配置权限。NAS 若希望减少宿主目录 UID/GID 不匹配造成的权限问题，可使用[公开 README 的 `user: "0:0"` 示例](https://github.com/li-peifeng/Yori#docker-compose)。已有部署升级时沿用原运行用户。对于新建空 `data`，可先执行 `mkdir -p data` 和 `sudo chown 10001:10001 data`。输入目录需要读取/遍历权限，输出目录需要写入权限，移动及源目录清理还需要源目录写权限。
 
+## 环境变量
+
+新部署优先使用 `YORI_` 开头的运行设置，例如 [`YORI_DATABASE_URL`](数据库与PostgreSQL#环境变量优先级) 和 [`YORI_TRUSTED_PROXIES`](网络代理与反爬)。原有配置可以沿用。对支持新旧名称的同一项设置，程序优先读取新名称，即使它的值为空。未使用的变量请直接省略。
+
 ## PRO 版设备标识
 
 新安装可直接使用上面的 Compose。Yori 优先读取硬件 UUID。无法读取时，如果当前部署没有可用的旧标识，Yori 会使用持久数据目录中的安装身份，可直接在「设置 → 系统 → 许可证」激活 PRO。请保留原 `/data`，以便重建容器后沿用同一安装身份。
@@ -62,16 +66,17 @@ docker compose start yori
 
 ## 更新基础镜像
 
-下面的示例服务名为 `yori`。已有实例请把命令中的 `yori` 换成原服务名，继续使用原目录、同一组 Compose 文件和项目名。不要另起一套实例。升级前等待任务结束，记录原镜像摘要并备份配置及数据库。
+下面的示例服务名为 `yori`。已有实例请把命令中的 `yori` 换成原服务名，继续使用原目录、同一组 Compose 文件和项目名。不要另起一套实例。升级前等待任务结束，记录原镜像摘要并备份完整数据目录和外部数据库。保留原服务名、端口、运行用户、全部挂载和设备标识。若使用许可证叠加文件，也要检查初始化服务的镜像地址。
 
 ```sh
+docker compose config --images
 docker compose pull yori
-docker compose up -d yori
+docker compose up -d --no-deps yori
 docker compose ps
 docker compose logs --tail=200 yori
 ```
 
-保持相同 Compose 文件、项目名、挂载和数据目录。若历史部署使用 `docker compose -p my-yori`，更新时继续使用相同 `-p`。
+用原地址登录，核对授权、任务、媒体目录和字幕库，再到「更新」安装兼容的 OTA。如已有账号却出现创建账号页面，先停止写入并检查项目名和挂载。详见[首次升级到 Yori](更新升级与回退#首次升级到-yori)。
 
 固定版本时将 `image` 改为已发布标签。可用标签和 OTA 所要求的最低基础镜像以 Docker Hub、对应 Release 说明及应用更新页面提示为准。
 
@@ -85,4 +90,4 @@ Codex 功能使用同一个 `/data` 挂载保存登录凭证与托管 CLI，无�
 
 ---
 
-本页更新于 2026-12-17。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-23。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。

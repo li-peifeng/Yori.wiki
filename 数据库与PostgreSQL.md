@@ -6,6 +6,8 @@
 
 不配置远端数据库时使用配置目录下 `data/mdc_ng.db`，常见容器路径为 `/data/config/data/mdc_ng.db`。任务、手动批次、日志、会话、计数、整理检查点和任务文字归档存放在所选业务数据库。
 
+升级到新版 Yori 时，程序会自动将任务数据库的旧表、视图、索引和触发器[迁至 `yori_` 前缀](https://github.com/li-peifeng/Yori/releases/tag/v2026.197)，原任务和日志保留。**请保留原 SQLite 文件名和挂载**，无需手工改表名。
+
 数据库保存的是业务记录，视频、图片、字幕、NFO 等实际文件仍在相应目录中。删除数据库不能替代媒体文件管理。
 
 ## 配置 PostgreSQL
@@ -30,11 +32,13 @@ PostgreSQL 的「测试数据库连接」会连接所填数据库并执行 `SELE
 
 ## 环境变量优先级
 
-优先级：**非空 `NG_DATABASE_URL` → 保存的 `database.json` → 默认 SQLite**。环境变量存在时页面会提示覆盖；希望使用页面配置时移除非空覆盖变量。
+新部署使用 `YORI_DATABASE_URL`。程序先读取已设置的连接变量，值非空时覆盖网页设置。没有有效覆盖时，依次使用已保存的 `database.json` 和默认 SQLite。
+
+已有部署可以沿用旧变量。新变量即使为空也会遮住旧值。使用网页配置时，请移除所有连接串覆盖项，重启后核对「当前运行的数据库」。
 
 ```yaml
 environment:
-  NG_DATABASE_URL: "postgresql://yori_user:URL_ENCODED_PASSWORD@postgres:5432/yori?sslmode=prefer"
+  YORI_DATABASE_URL: "postgresql://yori_user:URL_ENCODED_PASSWORD@postgres:5432/yori?sslmode=prefer"
 ```
 
 连接串中的用户名、密码和库名特殊字符需要 URL 编码。Docker 服务名 `postgres` 要能在同一网络解析；`127.0.0.1` 不是其它数据库容器。TLS 可按配置使用 `require` 或 `verify-full`，证书路径需在容器内存在。
@@ -53,4 +57,4 @@ PostgreSQL 的参考数据存储还可保存演员映射原文与别名查询。
 
 ---
 
-本页更新于 2026-12-11。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
+本页更新于 2026-12-23。功能适用版本见[版本适用范围](https://github.com/li-peifeng/Yori/wiki/%E7%89%88%E6%9C%AC%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4)。
