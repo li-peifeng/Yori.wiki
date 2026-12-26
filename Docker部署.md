@@ -6,7 +6,7 @@
 
 镜像为 `leolitaly/yori`，`latest` 用于获取当前发布镜像，固定版本标签用于可重复部署。镜像提供 `linux/amd64` 与 `linux/arm64`，Docker 根据主机选择架构。应用 OTA 版本可能高于基础镜像内置版本。
 
-2026-12-26 核对：公开应用 OTA 为 **[2026.215](https://github.com/li-peifeng/Yori/releases/tag/v2026.215)**，Docker `latest` 对应 **[2026.207](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.207)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
+2026-12-26 核对：公开应用 OTA 为 **[2026.216](https://github.com/li-peifeng/Yori/releases/tag/v2026.216)**，Docker `latest` 对应 **[2026.207](https://hub.docker.com/r/leolitaly/yori/tags?name=2026.207)**（AMD64／ARM64）。安装 OTA 前，以应用更新页显示的基础镜像兼容性提示为准。
 
 **已有部署先核对镜像仓库。** 原仓库最后同步到 `2026.195`。请在原 Compose 项目中将应用的 `image` 改为 `leolitaly/yori:latest` 或固定版本，再按[更新基础镜像](#更新基础镜像)操作。安装 [2026.205](https://github.com/li-peifeng/Yori/releases/tag/v2026.205) 前，低于 `2026.201` 的镜像需要更新。
 
